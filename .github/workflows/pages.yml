@@ -23,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Check JavaScript syntax
         run: npm run check
       - name: Run backend contract tests
@@ -42,10 +42,17 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare public storefront files
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/supabase
+          cp index.html app.js styles.css admin.html admin.css admin.js favicon.svg image-fallback.svg _site/
+          cp supabase/client.js supabase/config.js supabase/step-api.js _site/supabase/
       - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
