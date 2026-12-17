@@ -18,3 +18,6 @@ if (configured) {
 }
 export { supabase };
 export const backendReady = Boolean(supabase);
+
+// Expose the configured public Supabase client to isolated UI widgets.
+if (typeof window !== 'undefined') window.stepSupabase = supabase;
