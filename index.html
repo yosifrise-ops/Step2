@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101510" />
+  <meta name="description" content="STEP؛ فروشگاه تخصصی کفش و کتانی با انتخابی دقیق برای هر قدم. مدل‌های روزمره، ورزشی و شهری را ببینید." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:site_name" content="STEP" />
+  <meta property="og:title" content="STEP | فروشگاه تخصصی کفش" />
+  <meta property="og:description" content="انتخابی دقیق برای هر قدم؛ کالکشن کفش‌های روزمره و ورزشی STEP." />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>STEP | فروشگاه تخصصی کفش</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#shop">رفتن به محصولات</a>
+  <div class="announcement">ارسال رایگان برای سفارش‌های بالای ۳ میلیون تومان <span>✦</span> امکان بازگشت تا ۷ روز</div>
+  <header class="site-header">
+    <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="باز کردن منو" aria-controls="mainNav" aria-expanded="false">☰</button>
+    <a class="brand" href="#home" aria-label="صفحه اصلی STEP"><span class="brand-mark">S</span><span>STEP<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" class="nav-link active">خانه</a><a href="#shop" class="nav-link" data-category="همه">فروشگاه</a><a href="#shop" class="nav-link" data-category="مردانه">مردانه</a><a href="#shop" class="nav-link" data-category="زنانه">زنانه</a><a href="#shop" class="nav-link" data-category="ورزشی">ورزشی</a><a href="#club" class="nav-link">باشگاه STEP</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="جستجو">⌕</button>
+      <button class="icon-btn account-btn" id="accountBtn" aria-label="حساب کاربری">♙</button>
+      <button class="icon-btn" id="wishlistToggle" aria-label="علاقه‌مندی‌ها">♡<i class="count" id="wishCount">0</i></button>
+      <button class="cart-trigger" id="cartToggle" aria-label="سبد خرید"><span>سبد خرید</span><b>🛍</b><i class="count" id="cartCount">0</i></button>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy"><span class="eyebrow"><i></i> NEW SEASON / 2026</span><h1>هر قدم،<br><em>یک امضای تازه.</em></h1><p>برای مسیرهایی که هنوز نرفته‌ای؛ کفشی را انتخاب کن که داستان تو را کامل می‌کند.</p><div class="hero-actions"><a class="btn btn-dark" href="#shop">مشاهده کالکشن <span>←</span></a><a class="text-link" href="#story">داستان STEP <span>↙</span></a></div><div class="hero-meta"><div><strong>۲۵۰+</strong><small>مدل منتخب</small></div><div><strong>۱۰۰٪</strong><small>انتخاب باکیفیت</small></div><div><strong>۷ روز</strong><small>فرصت بازگشت</small></div></div></div>
+      <div class="hero-visual"><div class="hero-orbit"></div><div class="hero-tag">THE<br>NEW<br>STANDARD</div><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85" alt="کتانی اسپرت قرمز"/><div class="hero-caption"><span>01 / 04</span><b>MOVE DIFFERENT.</b></div></div>
+      <div class="vertical-note">DESIGNED FOR EVERY STEP — EST. 2026</div>
+    </section>
+    <section class="trust-strip wrap" aria-label="مزیت‌های خرید از STEP">
+      <div class="trust-item"><span class="trust-icon">↗</span><div><b>انتخاب باکیفیت</b><small>مدل‌های منتخب و کاربردی</small></div></div>
+      <div class="trust-item"><span class="trust-icon">◇</span><div><b>خرید مطمئن</b><small>اطلاعات شفاف محصول</small></div></div>
+      <div class="trust-item"><span class="trust-icon">↺</span><div><b>۷ روز فرصت بازگشت</b><small>طبق شرایط بازگشت کالا</small></div></div>
+      <div class="trust-item"><span class="trust-icon">⌁</span><div><b>پشتیبانی STEP</b><small>همراه انتخاب تو</small></div></div>
+    </section>
+    <section class="category-strip wrap" aria-label="دسته‌بندی‌ها"><div class="section-kicker">دسته‌بندی‌های منتخب <span>01 — CATEGORIES</span></div><div class="category-grid">
+      <button class="category-tile cat-men" data-category="مردانه"><span>01</span><b>مردانه</b><small>برای مسیر تو</small><i>↙</i></button>
+      <button class="category-tile cat-women" data-category="زنانه"><span>02</span><b>زنانه</b><small>با استایل خودت</small><i>↙</i></button>
+      <button class="category-tile cat-sport" data-category="ورزشی"><span>03</span><b>ورزشی</b><small>فراتر از محدودیت</small><i>↙</i></button>
+      <button class="category-tile cat-casual" data-category="روزمره"><span>04</span><b>روزمره</b><small>راحتیِ هر روز</small><i>↙</i></button>
+    </div></section>
+    <section class="shop-section" id="shop"><div class="wrap">
+      <div class="section-heading"><div><div class="section-kicker">THE COLLECTION <span>02 — SHOP</span></div><h2>پیدا کن. <em>انتخاب کن.</em> قدم بردار.</h2><p>مدل مناسب خودت را از میان انتخاب‌های STEP پیدا کن.</p></div><a class="text-link desktop-only" href="#shop">همه محصولات <span>←</span></a></div>
+      <div class="shop-toolbar"><div class="search-box" id="searchBox"><span>⌕</span><input id="searchInput" type="search" placeholder="نام کفش، برند یا دسته‌بندی را جست‌وجو کن..."/><button id="clearSearch" aria-label="پاک کردن">×</button></div><div class="toolbar-right"><button class="filter-trigger" id="filterToggle">☷ فیلترها <span id="filterCount"></span></button><select id="sortSelect" aria-label="مرتب‌سازی"><option value="featured">مرتب‌سازی: پیشنهادی</option><option value="priceAsc">ارزان‌ترین</option><option value="priceDesc">گران‌ترین</option><option value="rating">بالاترین امتیاز</option><option value="discount">بیشترین تخفیف</option><option value="newest">جدیدترین</option></select></div></div>
+      <div class="shop-layout"><aside class="filters" id="filtersPanel"><div class="filter-head"><b>فیلتر محصولات</b><button id="clearFilters">حذف همه</button></div><div class="filter-group"><h4>دسته‌بندی</h4><label><input type="checkbox" name="category" value="مردانه"> مردانه</label><label><input type="checkbox" name="category" value="زنانه"> زنانه</label><label><input type="checkbox" name="category" value="ورزشی"> ورزشی</label><label><input type="checkbox" name="category" value="روزمره"> روزمره</label></div><div class="filter-group"><h4>محدوده قیمت</h4><div class="price-inputs"><label>از <input id="minPrice" type="number" placeholder="۰" min="0"></label><label>تا <input id="maxPrice" type="number" placeholder="۲۰" min="0"></label></div><small>مبالغ به میلیون تومان</small></div><div class="filter-group"><h4>رنگ</h4><div class="color-filters"><label><input type="checkbox" name="color" value="مشکی"><i style="--swatch:#171717"></i>مشکی</label><label><input type="checkbox" name="color" value="سفید"><i style="--swatch:#eee"></i>سفید</label><label><input type="checkbox" name="color" value="قرمز"><i style="--swatch:#d83d37"></i>قرمز</label><label><input type="checkbox" name="color" value="کرم"><i style="--swatch:#c9b99b"></i>کرم</label></div></div><div class="filter-group"><h4>امتیاز کاربران</h4><label><input type="checkbox" id="ratingFilter"> ۴ ستاره و بالاتر</label></div><div class="filter-group"><label class="sale-check"><input type="checkbox" id="saleFilter"> فقط تخفیف‌دارها</label></div></aside>
+      <div class="products-area"><div class="results-line"><span id="resultCount">در حال نمایش محصولات</span><div id="activeChips"></div></div><div class="product-grid" id="productGrid" aria-live="polite" aria-busy="false"></div><div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>چیزی پیدا نکردیم!</h3><p>فیلترها را تغییر بده یا عبارت دیگری جست‌وجو کن.</p><button class="btn btn-dark" id="emptyReset">پاک کردن فیلترها</button></div></div></div>
+    </div></section>
+    <section class="club-section wrap" id="club"><div class="club-card"><div class="club-art"><div class="club-circle">S<span>+</span></div><span class="club-stamp">MEMBERS<br>ONLY</span></div><div class="club-copy"><div class="section-kicker">STEP COMMUNITY <span>03 — MEMBERSHIP</span></div><h2>قدم‌های بیشتر،<br><em>امتیازهای بیشتر.</em></h2><p>به باشگاه STEP بپیوند و از پیشنهادهای اختصاصی، امتیاز خرید و دسترسی زودتر به کالکشن‌های تازه لذت ببر.</p><a href="#newsletterForm" class="btn btn-light" id="joinClub">دریافت خبرهای STEP <span>←</span></a><small>با عضویت در خبرنامه، از کالکشن‌های تازه باخبر شو.</small></div></div></section>
+    <section class="story-section wrap" id="story"><div class="story-image"><img src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=1000&q=80" alt="کفش ورزشی در فضای شهری" loading="lazy"><span>STEP INTO<br>YOUR STORY.</span></div><div class="story-copy"><div class="section-kicker">A LITTLE ABOUT US <span>04 — OUR STORY</span></div><h2>فقط یک کفش نیست.<br><em>شروع یک مسیر است.</em></h2><p>در STEP باور داریم انتخاب درست، از قدم‌های کوچک شروع می‌شود. ما مجموعه‌ای از کفش‌های کاربردی و خوش‌ساخت را کنار هم آورده‌ایم تا انتخاب بعدی‌ات، انتخابی مطمئن باشد.</p><a class="text-link" href="#shop">انتخاب قدم بعدی <span>←</span></a></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-top"><div><a class="brand footer-brand" href="#home"><span class="brand-mark">S</span><span>STEP<span class="brand-dot">.</span></span></a><p>انتخابی دقیق برای هر قدم.</p></div><div><b>دسترسی سریع</b><a href="#shop">فروشگاه</a><a href="#club">باشگاه STEP</a><a href="#story">درباره ما</a><a href="#" id="footerAccountLink">ثبت‌نام و ورود کاربران</a></div><div><b>راهنمای خرید</b><a href="#shop">راهنمای سایز</a><a href="#shop">ارسال و بازگشت</a><a href="#shop">سوالات متداول</a></div><div><b>همراه STEP باش</b><p>برای دریافت کالکشن‌های تازه عضو خبرنامه شو.</p><form id="newsletterForm" class="newsletter" aria-label="عضویت در خبرنامه STEP"><input type="email" placeholder="ایمیل تو" required><button aria-label="عضویت">←</button></form></div></div><div class="wrap footer-bottom"><span>© 2026 STEP. تمامی حقوق محفوظ است.</span><span>MADE TO MOVE.</span></div></footer>
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="سبد خرید"><div class="drawer-head"><h3>سبد خرید <span id="drawerCount">۰</span></h3><button class="close-btn" data-close>×</button></div><div class="drawer-body" id="cartItems"></div><div class="drawer-footer"><div class="total-row"><span>جمع کل</span><b id="cartTotal">۰ تومان</b></div><p>هزینه ارسال در مرحله بعد محاسبه می‌شود.</p><button class="btn btn-dark full" id="checkoutBtn">ادامه و ثبت سفارش <span>←</span></button><small>برای ثبت سفارش واقعی، ورود به حساب کاربری لازم است. پرداخت هنوز فعال نشده است.</small></div></aside>
+  <aside class="drawer" id="wishDrawer" aria-label="علاقه‌مندی‌ها"><div class="drawer-head"><h3>علاقه‌مندی‌های من</h3><button class="close-btn" data-close>×</button></div><div class="drawer-body" id="wishItems"></div></aside>
+  <div class="modal-wrap" id="productModal" role="dialog" aria-modal="true" aria-label="جزئیات محصول" aria-hidden="true"><div class="modal product-modal"><button class="close-btn modal-close" data-close>×</button><div id="modalContent"></div></div></div>
+  <div class="modal-wrap" id="accountModal" role="dialog" aria-modal="true" aria-label="ثبت‌نام و ورود به حساب کاربری" aria-hidden="true"><div class="modal account-modal"><button class="close-btn modal-close" data-close aria-label="بستن">×</button><div class="section-kicker">WELCOME TO STEP</div><h2 id="authTitle">ساخت حساب کاربری</h2><p id="authIntro">به خانواده STEP بپیوند؛ حساب خودت را بساز و خریدهایت را مدیریت کن.</p><form id="loginForm"><label id="signupNameWrap">نام و نام خانوادگی<input id="signupName" type="text" autocomplete="name" maxlength="100" placeholder="نام کامل"></label><label>ایمیل<input id="authEmail" required type="email" autocomplete="email" placeholder="name@email.com"></label><label id="passwordWrap">رمز عبور<input id="authPassword" required type="password" minlength="8" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر"></label><div id="otpWrap" hidden><label>کد تأیید ایمیل<input id="emailOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{6,8}" placeholder="کد ارسال‌شده به ایمیل"></label><small>کد ارسال‌شده را وارد کن. پوشه هرزنامه (Spam) را هم بررسی کن.</small><button type="button" class="text-link" id="resendOtp" style="margin-top:8px;border:0;background:none">ارسال دوباره کد</button></div><button class="btn btn-dark full" id="authSubmit" type="submit">ساخت حساب و ارسال کد</button></form><button type="button" class="text-link" id="authModeToggle" style="margin-top:14px;border:0;background:none">قبلاً حساب داری؟ ورود</button><small id="authStatus" role="status" aria-live="polite">ثبت‌نام با ایمیل و تأیید کد انجام می‌شود.</small></div></div>
+  <div class="modal-wrap" id="checkoutModal" role="dialog" aria-modal="true" aria-label="تکمیل سفارش" aria-hidden="true"><div class="modal account-modal checkout-modal"><button class="close-btn modal-close" data-close>×</button><div class="section-kicker">STEP CHECKOUT</div><h2>تکمیل سفارش</h2><p id="checkoutStepText">اطلاعات گیرنده و نشانی ارسال</p><form id="checkoutForm"><label>نام و نام خانوادگی<input name="name" required maxlength="100" autocomplete="name"></label><label>شماره تماس<input name="phone" required inputmode="tel" pattern="09[0-9]{9}" placeholder="09123456789" autocomplete="tel"></label><label>استان<input name="province" required maxlength="80"></label><label>شهر<input name="city" required maxlength="80"></label><label>کد پستی ۱۰ رقمی<input name="postal_code" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label><label>نشانی کامل<input name="address" required minlength="10" maxlength="500" autocomplete="street-address"></label><label>روش ارسال<select name="shipping"><option value="post">پست پیشتاز — ۴۵٬۰۰۰ تومان</option><option value="express">ارسال سریع — ۸۵٬۰۰۰ تومان</option><option value="pickup">تحویل حضوری — رایگان</option></select></label><div class="checkout-summary" id="checkoutSummary"></div><button class="btn btn-dark full" type="submit">ثبت سفارش</button></form><small>ثبت سفارش در دیتابیس انجام می‌شود؛ پرداخت آنلاین هنوز به درگاه متصل نشده است.</small></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>

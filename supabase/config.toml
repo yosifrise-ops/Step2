@@ -1,0 +1,2 @@
+[functions.brevo-order-confirmation]
+verify_jwt = true

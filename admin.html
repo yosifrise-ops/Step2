@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>مدیریت STEP</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101510"><link rel="stylesheet" href="styles.css">
+  <style>
+    body{background:#f4f3ed}.admin-wrap{max-width:1180px;margin:36px auto;padding:18px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.admin-stat,.admin-panel{background:#fff;border:1px solid #e6e5dc;border-radius:16px;padding:20px}.admin-stat b{font-size:26px;display:block;margin-top:8px}.admin-panel{margin:18px 0;overflow:auto}.admin-panel h2{margin-top:0}table{width:100%;border-collapse:collapse;min-width:720px}td,th{padding:12px;border-bottom:1px solid #eee;text-align:right}.muted{color:#777;font-size:13px}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-form label{display:grid;gap:6px}.admin-form input,.admin-form select,.status-select{padding:11px;border:1px solid #ddd;border-radius:9px;font:inherit}.admin-form .wide{grid-column:1/-1}.admin-login{max-width:420px;margin:60px auto}.admin-login form{display:grid;gap:12px}.admin-login label{display:grid;gap:6px}.admin-login input{padding:12px;border:1px solid #ddd;border-radius:9px;font:inherit}.admin-message{font-size:13px;color:#8b4b22;min-height:20px}.status-select{max-width:150px;padding:7px}@media(max-width:650px){.admin-grid{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main class="admin-wrap">
+  <header class="admin-head"><div><div class="section-kicker">STEP SECURE CONTROL</div><h1>پنل مدیریت فروشگاه</h1><p class="muted" id="adminIdentity">برای ادامه وارد حساب مدیریتی شوید.</p></div><div><a class="btn btn-dark" href="index.html">بازگشت به فروشگاه</a> <button class="btn" id="adminLogout" hidden>خروج</button></div></header>
+  <section class="admin-login admin-panel" id="adminLogin"><h2>ورود مدیر</h2><form id="adminLoginForm"><label>ایمیل<input id="adminEmail" type="email" required autocomplete="username"></label><label>رمز عبور<input id="adminPassword" type="password" required autocomplete="current-password"></label><button class="btn btn-dark" type="submit">ورود امن</button><p id="adminLoginMessage" class="admin-message"></p></form></section>
+  <section id="adminDashboard" hidden>
+    <div class="admin-grid"><div class="admin-stat">محصولات<b id="statProducts">۰</b></div><div class="admin-stat">کل سفارش‌ها<b id="statOrders">۰</b></div><div class="admin-stat">سفارش‌های در انتظار<b id="statPending">۰</b></div></div>
+    <section class="admin-panel"><h2>افزودن محصول</h2><form id="productForm" class="admin-form">
+      <label>نام محصول<input name="name" required maxlength="160"></label><label>برند<input name="brand" maxlength="80"></label>
+      <label>قیمت (تومان)<input name="price" type="number" min="0" step="1" required></label><label>قیمت قبل از تخفیف (تومان)<input name="compare" type="number" min="0" step="1"></label>
+      <label>دسته‌بندی<select id="categorySelect" name="category"><option value="">بدون دسته‌بندی</option></select></label><label>آدرس تصویر<input name="image" type="url"></label>
+      <label>سایزها (با ویرگول)<input name="sizes" placeholder="40,41,42,43" required></label><label>رنگ‌ها (با ویرگول)<input name="colors" placeholder="مشکی,سفید" required></label>
+      <label>موجودی برای هر ترکیب سایز/رنگ<input name="stock" type="number" min="0" max="500" value="0" required></label><label><span>فعال برای فروش</span><input name="active" type="checkbox" checked></label>
+      <label class="wide">توضیحات<textarea name="description" rows="3" maxlength="3000"></textarea></label>
+      <button class="btn btn-dark" type="submit">ذخیره محصول و تنوع‌ها</button><p id="productMessage" class="admin-message"></p>
+    </form></section>
+    <section class="admin-panel"><div class="admin-head"><h2>آخرین سفارش‌ها</h2><button class="btn" id="refreshOrders">به‌روزرسانی</button></div><table><thead><tr><th>شماره</th><th>تاریخ</th><th>مبلغ کل (ریال)</th><th>وضعیت سفارش</th><th>وضعیت پرداخت</th><th>تغییر وضعیت</th></tr></thead><tbody id="ordersTable"><tr><td colspan="6">در حال دریافت…</td></tr></tbody></table></section>
+  </section>
+</main>
+<div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+<script type="module" src="admin.js"></script>
+</body></html>

@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+
+# Browser config contains only the public publishable/anon key.
+# Never put service_role or secret keys in this file.
