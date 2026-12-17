@@ -348,7 +348,8 @@ $('#checkoutForm').onsubmit=async event=>{
  finally{if(submit)submit.disabled=false;}
 };
 $('#joinClub').onclick=event=>{event.preventDefault();$('#newsletterForm')?.scrollIntoView({behavior:'smooth',block:'center'});$('#newsletterForm input')?.focus({preventScroll:true});};
-$('#newsletterForm').onsubmit=async event=>{event.preventDefault();const email=event.target.querySelector('input').value.trim();if(!stepApi.ready){toast('برای عضویت واقعی در خبرنامه، اتصال امن فروشگاه باید فعال باشد.');return;}const button=event.submitter;if(button)button.disabled=true;try{await stepApi.subscribe(email);toast('درخواست عضویت شما ثبت شد.');event.target.reset();}catch(error){toast(`ثبت ایمیل ناموفق بود: ${error.message}`);}finally{if(button)button.disabled=false;}};
+// Newsletter signup is intentionally omitted from the current storefront release.
+
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();});
 
 // Keep stale or malformed browser data from breaking the storefront.
