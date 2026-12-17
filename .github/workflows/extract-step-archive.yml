@@ -22,7 +22,7 @@ jobs:
           mkdir -p /tmp/step-extract
           unzip -q STEP-store-upgraded.zip -d /tmp/step-extract
           test -d /tmp/step-extract/step-store
-          rsync -a --exclude='.git' --exclude='.github/workflows/' /tmp/step-extract/step-store/ ./
+          rsync -a --exclude='.git' --exclude='.github/workflows/' --exclude='supabase/config.js' /tmp/step-extract/step-store/ ./
       - name: Commit extracted files
         run: |
           set -euo pipefail
