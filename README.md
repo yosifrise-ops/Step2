@@ -16,8 +16,9 @@
 ## اجرای محلی
 - Windows: روی `start-windows.bat` دوبار کلیک کنید (Python 3 لازم است).
 - macOS/Linux: در پوشه پروژه `sh start-linux-mac.sh` را اجرا کنید.
-- فروشگاه: `http://localhost:8000`
-- پنل مدیریت: `http://localhost:8000/admin.html`
+- Android: برنامه Termux را از منبع رسمی نصب کنید، در Termux دستورهای `pkg update && pkg install python -y` و `termux-setup-storage` را اجرا کنید، سپس به پوشه استخراج‌شده پروژه در حافظه گوشی بروید و `sh start-android.sh` را اجرا کنید. اگر مرورگر خودکار باز نشد، آدرس زیر را دستی باز کنید. هنگام استفاده، Termux باید باز بماند.
+- فروشگاه: `http://127.0.0.1:8000`
+- پنل مدیریت: `http://127.0.0.1:8000/admin.html`
 
 ## اتصال بک‌اند
 مراحل کامل در `README-BACKEND-FA.md` است. به‌طور خلاصه:
