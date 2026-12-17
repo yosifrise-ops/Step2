@@ -3,9 +3,6 @@ name: Extract STEP project archive
 on:
   push:
     branches: [main]
-    paths:
-      - "STEP-store-upgraded.zip"
-      - ".github/workflows/extract-step-archive.yml"
   workflow_dispatch:
 
 permissions:
@@ -15,8 +12,7 @@ jobs:
   extract:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Extract project files
