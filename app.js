@@ -343,8 +343,7 @@ $('#checkoutForm').onsubmit=async event=>{
    const order=await stepApi.createOrder({addressId:address.id,items,shippingMethod:data.shipping,idempotencyKey:checkoutIdempotencyKey || undefined});
    cart=[];persist();renderCart();event.target.reset();closeAll();checkoutIdempotencyKey=null;
    toast(`سفارش ${fa(order.order_number)} ثبت شد؛ پرداخت آنلاین هنوز فعال نیست.`);
-   try { await stepApi.sendOrderConfirmation(order.order_id); toast('ایمیل تأیید سفارش نیز ارسال شد.'); }
-   catch(emailError) { console.warn('ارسال ایمیل تأیید سفارش انجام نشد:', emailError); toast('سفارش ثبت شد؛ ارسال ایمیل تأیید در حال حاضر در دسترس نیست.'); }
+   // Order email is intentionally disabled for the current demo release.
  }catch(error){console.error(error);toast(error.message==='INSUFFICIENT_STOCK'?'موجودی یکی از سایزها کافی نیست.':`ثبت سفارش ناموفق بود: ${error.message}`);}
  finally{if(submit)submit.disabled=false;}
 };
