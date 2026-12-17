@@ -1,0 +1,41 @@
+name: Extract STEP project archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "STEP-store-upgraded.zip"
+      - ".github/workflows/extract-step-archive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract project files
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/step-extract
+          mkdir -p /tmp/step-extract
+          unzip -q STEP-store-upgraded.zip -d /tmp/step-extract
+          test -d /tmp/step-extract/step-store
+          rsync -a --exclude='.git' /tmp/step-extract/step-store/ ./
+      - name: Commit extracted files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+          else
+            git commit -m "Extract STEP store project archive"
+            git push
+          fi
