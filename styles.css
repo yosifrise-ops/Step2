@@ -148,3 +148,38 @@ html{scroll-padding-top:104px}body{background:var(--paper);color:var(--ink);lett
 @media(max-width:650px){.wrap{width:calc(100% - 32px)}.announcement{font-size:9px}.site-header{height:70px;padding-inline:14px}.brand{font-size:20px}.brand-mark{width:30px;height:30px}.main-nav{gap:0}.hero{display:flex;flex-direction:column-reverse;align-items:stretch;padding-top:18px;padding-bottom:45px;gap:24px}.hero-visual{height:340px;margin:0}.hero-copy{padding:0 2px}.hero h1{font-size:clamp(43px,12vw,61px);letter-spacing:-.045em;margin:16px 0 10px}.hero-copy>p{font-size:12px;line-height:2.15}.hero-actions{margin-top:22px;gap:18px}.hero-meta{margin-top:32px;gap:26px}.hero-meta strong{font-size:15px}.hero-shoes{padding:8%;gap:2%}.hero-shoe img{max-height:105px}.hero-tag{font-size:9px;top:15px;left:15px}.category-strip{padding:50px 0 65px}.category-grid{gap:9px}.category-tile{min-height:165px}.category-tile b{font-size:19px}.shop-section{padding:58px 0 65px}.section-heading{align-items:start}.section-heading h2{font-size:29px;line-height:1.6}.product-grid{gap:20px 10px}.product-image{height:clamp(150px,45vw,205px)}.product-info{padding:12px 2px 14px}.product-name{font-size:11px}.product-price{font-size:11px}.club-section{padding-block:55px}.story-section{padding-block:55px 70px}.feedback-section{padding-block:55px}.footer-top{padding-block:45px}.trust-item{padding:14px 8px;gap:8px}.trust-item b{font-size:9px}.trust-item small{font-size:8px}}
 @media(max-width:380px){.hero-visual{height:290px}.hero-meta{gap:17px}.category-tile{min-height:145px}.product-image{height:148px}}
 @media(prefers-reduced-motion:reduce){.hero-shoe{animation:none!important}.product-image img{transition:none!important}}
+
+/* STEP motion refinement — preview only */
+.hero-cutout-stage{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible;isolation:isolate}
+.hero-cutout-stage:before,.hero-cutout-stage:after,.hero-cutout-stage .hero-orbit{display:none!important}
+.hero-cutout-stage>img{display:none!important}
+.hero-cutout-stage .hero-tag{z-index:3;top:7%;left:7%;right:auto}
+.hero-cutout-stage .hero-shoes{position:absolute;inset:12% 2% 14%;display:flex;align-items:center;justify-content:center;gap:0;padding:0;isolation:isolate}
+.hero-cutout-stage .hero-shoe{position:relative;display:block;width:36%;height:auto;max-height:76%;object-fit:contain;mix-blend-mode:multiply;background:transparent;filter:drop-shadow(0 22px 18px rgba(34,27,20,.14));will-change:transform;animation:stepShoeFloat 6.8s ease-in-out infinite}
+.hero-cutout-stage .hero-shoe-one{z-index:2;transform:rotate(-17deg) translateY(8%);animation-delay:-1.4s}
+.hero-cutout-stage .hero-shoe-two{z-index:3;width:40%;margin-inline:-8%;transform:rotate(8deg) translateY(-7%);animation-delay:-3.2s}
+.hero-cutout-stage .hero-shoe-three{z-index:1;transform:rotate(18deg) translateY(10%);animation-delay:-4.8s}
+.hero-cutout-stage .hero-caption{position:absolute;bottom:0;left:0;right:0;border-top:1px solid var(--line);background:transparent}
+@keyframes stepShoeFloat{0%,100%{translate:0 0}50%{translate:0 -13px}}
+.product-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.product-image{position:relative}
+.product-card .product-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .45s}
+.product-card:hover .product-image img{transform:scale(1.055)}
+.btn,.quick-add,.category-tile,.icon-btn,.cart-trigger{transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+.btn:active,.quick-add:active,.category-tile:active{transform:scale(.985)}
+.nav-link:after{transition:width .25s ease}
+.reveal-ready{animation:stepReveal .65s both}
+@keyframes stepReveal{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.footer-bottom{gap:14px;flex-wrap:wrap}
+.footer-bottom span:last-child{font-size:10px;opacity:.78}
+@media(max-width:650px){
+ .hero-cutout-stage{height:300px!important;min-height:300px}
+ .hero-cutout-stage .hero-shoes{inset:12% 0 16%}
+ .hero-cutout-stage .hero-shoe{width:37%;max-height:70%}
+ .hero-cutout-stage .hero-shoe-two{width:42%;margin-inline:-9%}
+ .hero-cutout-stage .hero-tag{top:0;left:2%}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-cutout-stage .hero-shoe,.product-card,.product-image img{animation:none!important;transition:none!important}
+ .hero-cutout-stage .hero-shoe{translate:0 0!important}
+}
