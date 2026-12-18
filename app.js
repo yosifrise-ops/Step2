@@ -14,32 +14,32 @@ let products = [
   {id:9,name:'کتانی تراکشن',brand:'UNDER ARMOUR',category:'ورزشی',price:4490000,oldPrice:null,rating:4.7,reviews:64,colors:['مشکی','سفید'],swatches:['#171717','#f4f4ef'],sizes:[40,41,42,43,44],stock:7,badge:'',image:'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=85',description:'گزینه‌ای مقاوم برای تمرین و فعالیت روزانه با طراحی اسپرت.'},
   // Twenty additional, distinct preview-only catalog concepts (IDs 10–29).
   ...[
-    ['آرک مینیمال','STEP ATELIER','روزمره',3690000,'#e7dfd2','photo-1542291026-7eec264c27ff'],
-    ['مونولیت رانر','STEP FORM','ورزشی',5290000,'#292929','photo-1539185441755-769473a23570'],
-    ['استودیو لو','STEP ATELIER','زنانه',3990000,'#d8c9b5','photo-1525966222134-fcfa99b8ae77'],
-    ['کورت کلاسیک','STEP FORM','مردانه',3490000,'#f1eee8','photo-1552346154-21d32810aba3'],
-    ['دِی‌لایت واک','STEP MOVE','روزمره',3190000,'#c7b9a5','photo-1495555961986-6d4c1ecb7be3'],
-    ['اِیرو فریم','STEP MOVE','ورزشی',5590000,'#b7b7b2','photo-1552674605-db6ffd4facb5'],
-    ['سافت لاین','STEP ATELIER','زنانه',4290000,'#e8d8c4','photo-1543163521-1bf539c55dd2'],
-    ['اربن کورت','STEP FORM','مردانه',3790000,'#6d6a64','photo-1520256862855-398228c41684'],
-    ['تِرِیل اِج','STEP MOVE','ورزشی',5890000,'#77796c','photo-1556906781-9a412961c28c'],
-    ['وِیفِر لو','STEP ATELIER','زنانه',4090000,'#d9d0c2','photo-1514989940723-e8e51635b782'],
-    ['کِیوس لِدِر','STEP ATELIER','روزمره',4590000,'#8a7562','photo-1542291026-7eec264c27ff'],
-    ['نوا اسپرت','STEP MOVE','ورزشی',4990000,'#b9b8b2','photo-1539185441755-769473a23570'],
-    ['فُرم ۰۱','STEP FORM','مردانه',3890000,'#d8d1c5','photo-1552346154-21d32810aba3'],
-    ['اِسکِیپ لایت','STEP MOVE','روزمره',3390000,'#b7afa2','photo-1495555961986-6d4c1ecb7be3'],
-    ['اِلیس فِم','STEP ATELIER','زنانه',4390000,'#e2d5c6','photo-1543163521-1bf539c55dd2'],
-    ['پالس ران','STEP MOVE','ورزشی',5690000,'#555b59','photo-1552674605-db6ffd4facb5'],
-    ['سیتی اِج','STEP FORM','مردانه',3590000,'#c8c0b5','photo-1520256862855-398228c41684'],
-    ['کلاود واک','STEP MOVE','روزمره',3290000,'#e4ded4','photo-1514989940723-e8e51635b782'],
-    ['آرک فِم','STEP ATELIER','زنانه',4190000,'#b8aa98','photo-1525966222134-fcfa99b8ae77'],
-    ['اِندور پرو','STEP MOVE','ورزشی',6090000,'#41413d','photo-1556906781-9a412961c28c']
+    ['آرک مینیمال','ARSAL ATELIER','روزمره',3690000,'#e7dfd2','photo-1542291026-7eec264c27ff'],
+    ['مونولیت رانر','ARSAL FORM','ورزشی',5290000,'#292929','photo-1539185441755-769473a23570'],
+    ['استودیو لو','ARSAL ATELIER','زنانه',3990000,'#d8c9b5','photo-1525966222134-fcfa99b8ae77'],
+    ['کورت کلاسیک','ARSAL FORM','مردانه',3490000,'#f1eee8','photo-1552346154-21d32810aba3'],
+    ['دِی‌لایت واک','ARSAL MOVE','روزمره',3190000,'#c7b9a5','photo-1495555961986-6d4c1ecb7be3'],
+    ['اِیرو فریم','ARSAL MOVE','ورزشی',5590000,'#b7b7b2','photo-1552674605-db6ffd4facb5'],
+    ['سافت لاین','ARSAL ATELIER','زنانه',4290000,'#e8d8c4','photo-1543163521-1bf539c55dd2'],
+    ['اربن کورت','ARSAL FORM','مردانه',3790000,'#6d6a64','photo-1520256862855-398228c41684'],
+    ['تِرِیل اِج','ARSAL MOVE','ورزشی',5890000,'#77796c','photo-1556906781-9a412961c28c'],
+    ['وِیفِر لو','ARSAL ATELIER','زنانه',4090000,'#d9d0c2','photo-1514989940723-e8e51635b782'],
+    ['کِیوس لِدِر','ARSAL ATELIER','روزمره',4590000,'#8a7562','photo-1542291026-7eec264c27ff'],
+    ['نوا اسپرت','ARSAL MOVE','ورزشی',4990000,'#b9b8b2','photo-1539185441755-769473a23570'],
+    ['فُرم ۰۱','ARSAL FORM','مردانه',3890000,'#d8d1c5','photo-1552346154-21d32810aba3'],
+    ['اِسکِیپ لایت','ARSAL MOVE','روزمره',3390000,'#b7afa2','photo-1495555961986-6d4c1ecb7be3'],
+    ['اِلیس فِم','ARSAL ATELIER','زنانه',4390000,'#e2d5c6','photo-1543163521-1bf539c55dd2'],
+    ['پالس ران','ARSAL MOVE','ورزشی',5690000,'#555b59','photo-1552674605-db6ffd4facb5'],
+    ['سیتی اِج','ARSAL FORM','مردانه',3590000,'#c8c0b5','photo-1520256862855-398228c41684'],
+    ['کلاود واک','ARSAL MOVE','روزمره',3290000,'#e4ded4','photo-1514989940723-e8e51635b782'],
+    ['آرک فِم','ARSAL ATELIER','زنانه',4190000,'#b8aa98','photo-1525966222134-fcfa99b8ae77'],
+    ['اِندور پرو','ARSAL MOVE','ورزشی',6090000,'#41413d','photo-1556906781-9a412961c28c']
   ].map(([name,brand,category,price,swatch,photo],index)=>({
     id:index+10,name,brand,category,price,oldPrice:null,rating:0,reviews:0,
     colors:['کرم','مشکی'],swatches:[swatch,'#242321'],
     sizes:category==='زنانه'?[36,37,38,39,40]:[39,40,41,42,43,44],
     stock:5,badge:'',image:`https://images.unsplash.com/${photo}?auto=format&fit=crop&w=900&q=88`,
-    description:'مدلی مفهومی از کالکشن نمایشی STEP؛ مشخصات و موجودی آن نمونه و صرفاً برای پیش‌نمایش طراحی است.'
+    description:'مدلی مفهومی از کالکشن نمایشی ARSAL؛ مشخصات و موجودی آن نمونه و صرفاً برای پیش‌نمایش طراحی است.'
   }))
 
  ];
@@ -304,7 +304,7 @@ const showAccountModal=()=>{$('#accountModal').classList.add('show');$('#overlay
 const setAuthMode=(mode)=>{
  authMode=mode;authStep='credentials';pendingSignupEmail='';$('#authEmail').readOnly=false;$('#emailOtp').value='';$('#otpWrap').hidden=true;$('#passwordWrap').hidden=false;$('#signupNameWrap').hidden=mode!=='signup';
  $('#authTitle').textContent=mode==='signup'?'ساخت حساب کاربری':'ورود به حساب کاربری';
- $('#authIntro').textContent=mode==='signup'?'به خانواده STEP بپیوند؛ حساب خودت را بساز و خریدهایت را مدیریت کن.':'برای ادامه خرید و مشاهده سفارش‌ها وارد حساب خودت شو.';
+ $('#authIntro').textContent=mode==='signup'?'به خانواده ARSAL بپیوند؛ حساب خودت را بساز و خریدهایت را مدیریت کن.':'برای ادامه خرید و مشاهده سفارش‌ها وارد حساب خودت شو.';
  $('#authSubmit').textContent=mode==='signup'?'ساخت حساب و ارسال کد':'ورود به حساب';
  $('#authModeToggle').textContent=mode==='signup'?'قبلاً حساب داری؟ ورود':'حساب نداری؟ ثبت‌نام کن';
  $('#authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
@@ -322,7 +322,7 @@ $('#loginForm').onsubmit=async event=>{
    if(!/^\d{6,8}$/.test(token)){setAuthStatus('کد تأیید باید ۶ تا ۸ رقم باشد.',true);return;}
    setAuthStatus('در حال بررسی کد تأیید…');
    await stepApi.verifyEmailOtp({email:pendingSignupEmail,token});
-   authStep='credentials';closeAll();toast('ایمیل تأیید شد؛ به STEP خوش آمدی.');setAuthStatus('ایمیل با موفقیت تأیید شد.');return;
+   authStep='credentials';closeAll();toast('ایمیل تأیید شد؛ به ARSAL خوش آمدی.');setAuthStatus('ایمیل با موفقیت تأیید شد.');return;
   }
   const password=$('#authPassword').value;
   if(password.length<8){setAuthStatus('رمز عبور باید حداقل ۸ کاراکتر باشد.',true);return;}
@@ -338,7 +338,7 @@ $('#loginForm').onsubmit=async event=>{
     setAuthStatus('درخواست ثبت‌نام پذیرفته شد. اگر قالب ایمیل Supabase روی کد یک‌بارمصرف تنظیم شده باشد، کد را وارد کن؛ در غیر این صورت لینک تأیید ایمیل را باز کن.');$('#emailOtp').focus();
    }
   }else{
-   setAuthStatus('در حال ورود امن…');await stepApi.signIn({email,password});closeAll();toast('ورود موفق بود؛ به STEP خوش آمدی.');
+   setAuthStatus('در حال ورود امن…');await stepApi.signIn({email,password});closeAll();toast('ورود موفق بود؛ به ARSAL خوش آمدی.');
   }
  }catch(error){
   const message=error?.message||'خطای نامشخص';
