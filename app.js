@@ -347,7 +347,7 @@ $('#checkoutForm').onsubmit=async event=>{
  }catch(error){console.error(error);toast(error.message==='INSUFFICIENT_STOCK'?'موجودی یکی از سایزها کافی نیست.':`ثبت سفارش ناموفق بود: ${error.message}`);}
  finally{if(submit)submit.disabled=false;}
 };
-$('#joinClub').onclick=event=>{event.preventDefault();$('#newsletterForm')?.scrollIntoView({behavior:'smooth',block:'center'});$('#newsletterForm input')?.focus({preventScroll:true});};
+$('#joinClub').onclick=event=>{event.preventDefault();const feedback=$('#feedback');feedback?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});$('#feedback-react-root input')?.focus({preventScroll:true});};
 // Newsletter signup is intentionally omitted from the current storefront release.
 
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();});
