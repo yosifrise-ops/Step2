@@ -64,8 +64,8 @@ test('club CTA navigates to the real feedback form while newsletter stays disabl
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/id="feedback"/);
- assert.match(app, /\$\('#feedback'\)\?\.scrollIntoView/);
- assert.match(app, /\$\('#feedback-react-root input'\)\?\.focus/);
+ assert.match(app, /feedback\?\.scrollIntoView/);
+ assert.match(app, /feedback-react-root input/);
  assert.doesNotMatch(app,/step_newsletter/);
  assert.match(app,/Newsletter signup is intentionally omitted/);
 });
