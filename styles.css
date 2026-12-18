@@ -183,3 +183,63 @@ html{scroll-padding-top:104px}body{background:var(--paper);color:var(--ink);lett
  .hero-cutout-stage .hero-shoe,.product-card,.product-image img{animation:none!important;transition:none!important}
  .hero-cutout-stage .hero-shoe{translate:0 0!important}
 }
+
+
+/* STEP accessible interaction + balanced motion refresh */
+:root{--step-accent:#987858;--step-focus:rgba(152,120,88,.28)}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body,button,input,select,textarea{font-family:"Vazirmatn","Estedad","Noto Sans Arabic",sans-serif}
+button,a,input,select,textarea{touch-action:manipulation}
+button,a{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--step-accent);outline-offset:3px;box-shadow:0 0 0 4px var(--step-focus)}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none!important}
+.btn,.icon-btn,.cart-trigger,.filter-trigger,.quick-add,.wish-btn,.close-btn,.category-tile,.variant-option,.size-options button,.qty-control button,.remove-item{min-height:44px}
+.icon-btn{min-width:44px;display:inline-grid;place-items:center}
+.btn,.quick-add,.filter-trigger,.cart-trigger,.category-tile,.variant-option,.size-options button{transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
+.btn:active,.quick-add:active,.filter-trigger:active,.cart-trigger:active,.variant-option:active,.size-options button:active{transform:scale(.975)}
+/* Hero: separated product photos, no overlapping layers or decorative frames. */
+.hero-cutout-stage{background:transparent!important;border:0!important;box-shadow:none!important}
+.hero-cutout-stage .hero-shoes{inset:15% 3% 17%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(10px,2.4vw,30px);padding:0}
+.hero-cutout-stage .hero-shoe{position:relative;display:block;width:100%;height:100%;max-height:210px;min-width:0;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 16px 13px rgba(34,27,20,.13));transform:none!important;animation:stepShoeFloatSoft 7.5s ease-in-out infinite;will-change:transform}
+.hero-cutout-stage .hero-shoe-one{animation-delay:-1s}
+.hero-cutout-stage .hero-shoe-two{width:100%;margin:0;animation-delay:-3.2s}
+.hero-cutout-stage .hero-shoe-three{animation-delay:-5.1s}
+@keyframes stepShoeFloatSoft{0%,100%{translate:0 0}50%{translate:0 -8px}}
+/* Keep the three product visuals visually distinct on narrow screens. */
+@media(max-width:650px){
+ .hero-cutout-stage{height:clamp(250px,72vw,330px)!important;min-height:0}
+ .hero-cutout-stage .hero-shoes{inset:17% 1% 18%;gap:8px}
+ .hero-cutout-stage .hero-shoe{max-height:145px;width:100%}
+ .hero-cutout-stage .hero-shoe-two{width:100%;margin:0}
+ .hero-cutout-stage .hero-tag{top:0;left:2%}
+}
+.theme-dark .hero-cutout-stage .hero-shoe{mix-blend-mode:normal;filter:drop-shadow(0 18px 16px rgba(0,0,0,.36))}
+/* Always-available, predictable back action. */
+.step-back-button{position:fixed;z-index:80;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:0 8px 28px rgba(20,18,15,.14);font:inherit;font-size:12px;cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.step-back-button span:first-child{font-size:20px;line-height:1}
+.step-back-button:hover{transform:translateY(-2px);border-color:var(--step-accent)}
+.step-back-button:active{transform:scale(.97)}
+/* Reduce visual noise while preserving useful feedback. */
+.product-card{transition:transform .28s ease,border-color .28s ease}
+.product-card:hover{transform:translateY(-4px)}
+.product-image{background:var(--surface-soft)}
+.product-image img{object-fit:contain}
+.feedback-stars{align-items:center;gap:clamp(5px,1.5vw,12px);margin:18px 0 25px}
+.feedback-star-choice{display:grid;justify-items:center;gap:2px;min-width:42px}
+.feedback-stars button{width:44px;height:44px;min-height:44px;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;font-size:29px;line-height:1;color:#b9b5aa;transition:transform .18s ease,color .18s ease,background .18s ease,border-color .18s ease}
+.feedback-stars button.active{color:#b88a42;background:rgba(184,138,66,.1);border-color:rgba(184,138,66,.28);transform:translateY(-2px)}
+.feedback-stars button:focus-visible{outline:2px solid var(--step-accent);outline-offset:2px}
+.feedback-star-choice small{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.feedback-star-choice:has(button.active) small{color:var(--step-accent);font-weight:700}
+.theme-dark .step-back-button{background:#211e19;color:var(--ink);border-color:#494035}
+.theme-dark .feedback-stars button{color:#8f887d}
+.theme-dark .feedback-stars button.active{color:#e2b65f;background:rgba(226,182,95,.12);border-color:rgba(226,182,95,.3)}
+@media(hover:hover){
+ .icon-btn:hover,.close-btn:hover,.wish-btn:hover{color:var(--step-accent)}
+ .quick-add:hover,.btn:hover{box-shadow:0 8px 22px rgba(40,35,30,.12)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .step-back-button:hover,.product-card:hover{transform:none}
+}
