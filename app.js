@@ -111,6 +111,12 @@ function discountPercent(product) {
 }
 
 function renderProducts() {
+  const hasRatings = products.some(product => Number(product.rating) > 0 && Number(product.reviews) > 0);
+  const ratingGroup = $('#ratingFilter')?.closest('.filter-group');
+  if (ratingGroup) ratingGroup.hidden = !hasRatings;
+  const ratingOption = $('#sortSelect option[value="rating"]');
+  if (ratingOption) ratingOption.disabled = !hasRatings;
+  if (!hasRatings && $('#sortSelect').value === 'rating') $('#sortSelect').value = 'featured';
   let list = [...products];
   const query = normalize($('#searchInput').value);
   if (query) list = list.filter(p=>normalize(`${p.name} ${p.brand} ${p.category}`).includes(query));
