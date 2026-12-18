@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#101510" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('step_theme') || 'system';
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (savedTheme === 'system' && systemDark)) document.documentElement.classList.add('theme-dark');
+    } catch {}
+  </script>
   <meta name="description" content="STEP؛ فروشگاه تخصصی کفش و کتانی با انتخابی دقیق برای هر قدم. مدل‌های روزمره، ورزشی و شهری را ببینید." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fa_IR" />
