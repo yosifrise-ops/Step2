@@ -60,10 +60,14 @@ test('frontend escapes database-controlled content before HTML rendering',()=>{
  assert.match(app,/escapeHtml\(color\)/);
  assert.match(app,/safeImageUrl/);
 });
-test('newsletter does not claim local browser storage is a real subscription',()=>{
+test('club CTA navigates to the real feedback form while newsletter stays disabled',()=>{
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
- assert.match(app,/برای عضویت واقعی در خبرنامه/);
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/id="feedback"/);
+ assert.match(app, /\$\('#feedback'\)\?\.scrollIntoView/);
+ assert.match(app, /\$\('#feedback-react-root input'\)\?\.focus/);
  assert.doesNotMatch(app,/step_newsletter/);
+ assert.match(app,/Newsletter signup is intentionally omitted/);
 });
 test('Brevo order confirmation is authenticated, server-side and idempotent',()=>{
  const fn=readFileSync(new URL('../supabase/functions/brevo-order-confirmation/index.ts',import.meta.url),'utf8');
