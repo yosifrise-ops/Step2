@@ -131,3 +131,12 @@ test('storefront avoids unsupported catalog, returns and payment claims',()=>{
  assert.match(html,/پرداخت آنلاین/);
  assert.match(html,/درگاه هنوز متصل نیست/);
 });
+
+
+test('admin route shares persistent light dark and system theme settings',()=>{
+ const html=readFileSync(new URL('../admin.html',import.meta.url),'utf8');
+ assert.match(html,/id="adminThemeToggle"/);
+ assert.match(html,/localStorage\.getItem\('step_theme'\)/);
+ assert.match(html,/html\.theme-dark \.admin-panel/);
+ assert.match(html,/media\.addEventListener\('change', apply\)/);
+});
