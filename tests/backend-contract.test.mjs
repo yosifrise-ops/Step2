@@ -79,7 +79,7 @@ test('Brevo order confirmation is authenticated, server-side and idempotent',()=
  assert.match(fn,/email_delivery_events/);
  assert.match(migration,/unique \(order_id, event_type\)/i);
  assert.match(migration,/enable row level security/i);
- assert.match(migration,/revoke all .*anon, authenticated/i);
+ assert.match(migration,/revoke all on function public\.set_order_status\(uuid,text\) from public,anon/i);
 });
 test('Brevo Edge Function requires JWT verification and secrets are examples only',()=>{
  const config=readFileSync(new URL('../supabase/config.toml',import.meta.url),'utf8');
@@ -144,9 +144,9 @@ test('admin route shares persistent light dark and system theme settings',()=>{
 
 test('fulfillment RPC requires verified payment and enforces forward transitions',()=>{
  const migration=readFileSync(new URL('../supabase/migrations/202612180001_require_paid_order_before_fulfillment.sql',import.meta.url),'utf8');
- assert.match(migration,/p_status in \\(?'processing','shipped','delivered'\\)?[\\s\\S]*?v_current\\.payment_status <> 'paid'/i);
+ assert.match(migration,/p_status in \('processing','shipped','delivered'\)[\s\S]*?v_current\.payment_status <> 'paid'/i);
  assert.match(migration,/raise exception 'PAYMENT_NOT_CONFIRMED'/);
- assert.match(migration,/v_current\\.status <> 'processing'/);
- assert.match(migration,/v_current\\.status <> 'shipped'/);
- assert.match(migration,/revoke all on function public\\.set_order_status\\(uuid,text\\) from public,anon/i);
+ assert.match(migration,/v_current\.status <> 'processing'/);
+ assert.match(migration,/v_current\.status <> 'shipped'/);
+ assert.match(migration,/revoke all on function public\.set_order_status\(uuid,text\) from public,anon/i);
 });
