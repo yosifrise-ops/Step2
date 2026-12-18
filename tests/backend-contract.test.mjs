@@ -60,10 +60,14 @@ test('frontend escapes database-controlled content before HTML rendering',()=>{
  assert.match(app,/escapeHtml\(color\)/);
  assert.match(app,/safeImageUrl/);
 });
-test('newsletter does not claim local browser storage is a real subscription',()=>{
+test('club CTA navigates to the real feedback form while newsletter stays disabled',()=>{
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
- assert.match(app,/برای عضویت واقعی در خبرنامه/);
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/id="feedback"/);
+ assert.match(app, /feedback\?\.scrollIntoView/);
+ assert.match(app, /feedback-react-root input/);
  assert.doesNotMatch(app,/step_newsletter/);
+ assert.match(app,/Newsletter signup is intentionally omitted/);
 });
 test('Brevo order confirmation is authenticated, server-side and idempotent',()=>{
  const fn=readFileSync(new URL('../supabase/functions/brevo-order-confirmation/index.ts',import.meta.url),'utf8');
@@ -75,7 +79,7 @@ test('Brevo order confirmation is authenticated, server-side and idempotent',()=
  assert.match(fn,/email_delivery_events/);
  assert.match(migration,/unique \(order_id, event_type\)/i);
  assert.match(migration,/enable row level security/i);
- assert.match(migration,/revoke all .*anon, authenticated/i);
+ assert.match(migration,/revoke all on table public\.email_delivery_events from public, anon, authenticated/i);
 });
 test('Brevo Edge Function requires JWT verification and secrets are examples only',()=>{
  const config=readFileSync(new URL('../supabase/config.toml',import.meta.url),'utf8');
@@ -98,4 +102,80 @@ test('checkout reuses a stable idempotency key for retries within the checkout f
 test('auth redirects preserve the deployed project path',()=>{
  const api=readFileSync(new URL('../supabase/step-api.js',import.meta.url),'utf8');
  assert.match(api,/new URL\('\.\/',window\.location\.href\)\.toString\(\)/);
+});
+
+
+test('theme supports persisted light, dark and system preferences without initial flash',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const enhancements=readFileSync(new URL('../react-enhancements.js',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(html,/localStorage\.getItem\('step_theme'\)/);
+ assert.match(html,/prefers-color-scheme: dark/);
+ assert.match(enhancements,/\['system','light','dark'\]/);
+ assert.match(enhancements,/media\.addEventListener\('change',apply\)/);
+ assert.match(css,/color-scheme:dark/);
+});
+
+
+test('live catalog hides rating filters and sorting when no verified review data exists',()=>{
+ const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
+ assert.match(app,/products\.some\(product => Number\(product\.rating\) > 0 && Number\(product\.reviews\) > 0\)/);
+ assert.match(app,/ratingGroup\.hidden = !hasRatings/);
+ assert.match(app,/ratingOption\.disabled = !hasRatings/);
+});
+
+test('storefront avoids unsupported catalog, returns and payment claims',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.doesNotMatch(html,/۲۵۰\+/);
+ assert.doesNotMatch(html,/۷ روز فرصت بازگشت/);
+ assert.match(html,/پرداخت آنلاین/);
+ assert.match(html,/درگاه هنوز متصل نیست/);
+});
+
+
+test('admin route shares persistent light dark and system theme settings',()=>{
+ const html=readFileSync(new URL('../admin.html',import.meta.url),'utf8');
+ assert.match(html,/id="adminThemeToggle"/);
+ assert.match(html,/localStorage\.getItem\('step_theme'\)/);
+ assert.match(html,/html\.theme-dark \.admin-panel/);
+ assert.match(html,/media\.addEventListener\('change', apply\)/);
+});
+
+
+test('fulfillment RPC requires verified payment and enforces forward transitions',()=>{
+ const migration=readFileSync(new URL('../supabase/migrations/202612180001_require_paid_order_before_fulfillment.sql',import.meta.url),'utf8');
+ assert.match(migration,/p_status in \('processing','shipped','delivered'\)[\s\S]*?v_current\.payment_status <> 'paid'/i);
+ assert.match(migration,/raise exception 'PAYMENT_NOT_CONFIRMED'/);
+ assert.match(migration,/v_current\.status <> 'processing'/);
+ assert.match(migration,/v_current\.status <> 'shipped'/);
+ assert.match(migration,/revoke all on function public\.set_order_status\(uuid,text\) from public,anon/i);
+});
+
+
+test('database privilege hardening remains a non-destructive draft with rollback guidance',()=>{
+ const draft=readFileSync(new URL('../supabase/drafts/20261218_least_privilege_review.sql',import.meta.url),'utf8');
+ assert.match(draft,/revoke truncate, references, trigger, maintain[\s\S]*?from anon, authenticated/i);
+ assert.match(draft,/alter default privileges for role supabase_admin in schema public[\s\S]*?revoke all on tables from anon, authenticated/i);
+ assert.match(draft,/Do not revoke public\.subscribe_newsletter\(text\)/i);
+ assert.match(draft,/public\.is_staff\(\)[\s\S]*?current public catalog RLS policies/i);
+ assert.match(draft,/ROLLBACK NOTES/);
+ assert.doesNotMatch(draft,/\b(drop table|truncate table|delete from)\b/i);
+});
+
+
+test('Brevo order email retries atomically claim failed or stale events',()=>{
+ const fn=readFileSync(new URL('../supabase/functions/brevo-order-confirmation/index.ts',import.meta.url),'utf8');
+ assert.match(fn,/select\("id,status,attempts,updated_at"\)/);
+ assert.match(fn,/lt\("updated_at", staleSendingBefore\)/);
+ assert.match(fn,/eq\("status", "failed"\)[\s\S]*?select\("id"\)\.maybeSingle\(\)/);
+ assert.match(fn,/error\.code !== "23505"/);
+ assert.match(fn,/EMAIL_STATUS_PENDING/);
+});
+
+
+test('admin product prices cannot overflow safe integer conversion to IRR',()=>{
+ const admin=readFileSync(new URL('../admin.js',import.meta.url),'utf8');
+ assert.match(admin,/maxToman=Math\.floor\(Number\.MAX_SAFE_INTEGER\/10\)/);
+ assert.match(admin,/priceToman>maxToman/);
+ assert.match(admin,/compareToman>maxToman/);
 });

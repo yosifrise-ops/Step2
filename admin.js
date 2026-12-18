@@ -42,7 +42,8 @@ $('#productForm').addEventListener('submit',async e=>{
  const sizes=[...new Set(String(f.get('sizes')||'').split(/[,،]/).map(x=>Number(x.trim())).filter(x=>Number.isInteger(x)&&x>=20&&x<=55))];
  const colors=[...new Set(String(f.get('colors')||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean))];
  const priceToman=Number(f.get('price')),compareToman=f.get('compare')?Number(f.get('compare')):null,stock=Number(f.get('stock'));
- if(!name||!sizes.length||!colors.length||colors.length>20||sizes.length*colors.length>300||!Number.isSafeInteger(priceToman)||priceToman<0||!Number.isInteger(stock)||stock<0||(compareToman!==null&&(!Number.isSafeInteger(compareToman)||compareToman<priceToman))){msg('#productMessage','اطلاعات نامعتبر است؛ قیمت، سایز، رنگ و موجودی را بررسی کنید.');return;}
+ const maxToman=Math.floor(Number.MAX_SAFE_INTEGER/10);
+ if(!name||!sizes.length||!colors.length||colors.length>20||sizes.length*colors.length>300||!Number.isSafeInteger(priceToman)||priceToman<0||priceToman>maxToman||!Number.isInteger(stock)||stock<0||(compareToman!==null&&(!Number.isSafeInteger(compareToman)||compareToman<priceToman||compareToman>maxToman))){msg('#productMessage','اطلاعات نامعتبر است؛ قیمت، سایز، رنگ و موجودی را بررسی کنید.');return;}
  const slug=name.toLocaleLowerCase('fa').normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')+'-'+crypto.randomUUID().slice(0,8);
  const variants=sizes.flatMap(size=>colors.map(color=>({sku:`STEP-${crypto.randomUUID().slice(0,8).toUpperCase()}`,size_eu:size,color,stock})));
  const payload={name,slug,brand:String(f.get('brand')||''),description:String(f.get('description')||''),category_id:f.get('category')||null,price_irr:priceToman*10,compare_at_price_irr:compareToman===null?null:compareToman*10,image_url:String(f.get('image')||'')||null,active:f.get('active')==='on'};

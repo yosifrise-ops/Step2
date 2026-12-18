@@ -82,30 +82,50 @@ Deno.serve(async (req) => {
 
   const { data: existingEvent, error: eventReadError } = await serviceClient
     .from("email_delivery_events")
-    .select("id,status,attempts")
+    .select("id,status,attempts,updated_at")
     .eq("order_id", orderId)
     .eq("event_type", "order_confirmation")
     .maybeSingle();
   if (eventReadError) return json({ error: "EMAIL_EVENT_LOOKUP_FAILED" }, 500, origin);
   if (existingEvent?.status === "sent") return json({ ok: true, duplicate: true }, 200, origin);
-  if (existingEvent?.status === "sending") return json({ ok: true, pending: true }, 202, origin);
 
-  if (existingEvent?.status === "failed") {
-    const { error } = await serviceClient.from("email_delivery_events")
-      .update({ status: "sending", attempts: existingEvent.attempts + 1, last_error: null })
-      .eq("id", existingEvent.id).eq("status", "failed");
+  const staleSendingBefore = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+  let claimedEvent = !existingEvent;
+  if (existingEvent?.status === "sending") {
+    if (!existingEvent.updated_at || existingEvent.updated_at >= staleSendingBefore) {
+      return json({ ok: true, pending: true }, 202, origin);
+    }
+    const { data: claimed, error } = await serviceClient.from("email_delivery_events")
+      .update({ attempts: existingEvent.attempts + 1, last_error: "PREVIOUS_ATTEMPT_STALE" })
+      .eq("id", existingEvent.id).eq("status", "sending").lt("updated_at", staleSendingBefore)
+      .select("id").maybeSingle();
     if (error) return json({ error: "EMAIL_EVENT_CLAIM_FAILED" }, 500, origin);
-  } else {
+    claimedEvent = Boolean(claimed);
+  } else if (existingEvent?.status === "failed") {
+    const { data: claimed, error } = await serviceClient.from("email_delivery_events")
+      .update({ status: "sending", attempts: existingEvent.attempts + 1, last_error: null })
+      .eq("id", existingEvent.id).eq("status", "failed")
+      .select("id").maybeSingle();
+    if (error) return json({ error: "EMAIL_EVENT_CLAIM_FAILED" }, 500, origin);
+    claimedEvent = Boolean(claimed);
+  } else if (!existingEvent) {
     const { error } = await serviceClient.from("email_delivery_events").insert({
       order_id: orderId, event_type: "order_confirmation", status: "sending", attempts: 1,
     });
     if (error) {
-      // A concurrent request may have claimed this unique event first.
-      const { data: raced } = await serviceClient.from("email_delivery_events")
-        .select("status").eq("order_id", orderId).eq("event_type", "order_confirmation").maybeSingle();
-      if (raced?.status === "sent") return json({ ok: true, duplicate: true }, 200, origin);
-      return json({ ok: true, pending: true }, 202, origin);
+      if (error.code !== "23505") return json({ error: "EMAIL_EVENT_CLAIM_FAILED" }, 500, origin);
+      claimedEvent = false;
     }
+  } else {
+    return json({ error: "EMAIL_EVENT_STATE_INVALID" }, 409, origin);
+  }
+
+  if (!claimedEvent) {
+    const { data: current, error } = await serviceClient.from("email_delivery_events")
+      .select("status").eq("order_id", orderId).eq("event_type", "order_confirmation").maybeSingle();
+    if (error) return json({ error: "EMAIL_EVENT_LOOKUP_FAILED" }, 500, origin);
+    if (current?.status === "sent") return json({ ok: true, duplicate: true }, 200, origin);
+    return json({ ok: true, pending: true }, 202, origin);
   }
 
   const { data: items, error: itemsError } = await serviceClient
@@ -167,9 +187,15 @@ Deno.serve(async (req) => {
       }).eq("order_id", orderId).eq("event_type", "order_confirmation");
       return json({ error: "EMAIL_PROVIDER_REJECTED", status: response.status }, 502, origin);
     }
-    await serviceClient.from("email_delivery_events").update({
+    const { data: completed, error: completionError } = await serviceClient.from("email_delivery_events").update({
       status: "sent", provider_message_id: result.messageId ?? null, last_error: null,
-    }).eq("order_id", orderId).eq("event_type", "order_confirmation");
+    }).eq("order_id", orderId).eq("event_type", "order_confirmation").eq("status", "sending")
+      .select("id").maybeSingle();
+    if (completionError || !completed) {
+      // Brevo accepted the message, but the ledger update was not confirmed.
+      // Report pending instead of falsely claiming that the ledger is complete.
+      return json({ ok: false, pending: true, error: "EMAIL_STATUS_PENDING" }, 202, origin);
+    }
     return json({ ok: true }, 200, origin);
   } catch {
     await serviceClient.from("email_delivery_events").update({

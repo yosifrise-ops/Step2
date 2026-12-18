@@ -2,14 +2,30 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>مدیریت STEP</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101510"><link rel="stylesheet" href="styles.css">
+  <title>مدیریت STEP</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101510">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('step_theme') || 'system';
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (savedTheme === 'system' && systemDark)) document.documentElement.classList.add('theme-dark');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
   <style>
     body{background:#f4f3ed}.admin-wrap{max-width:1180px;margin:36px auto;padding:18px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.admin-stat,.admin-panel{background:#fff;border:1px solid #e6e5dc;border-radius:16px;padding:20px}.admin-stat b{font-size:26px;display:block;margin-top:8px}.admin-panel{margin:18px 0;overflow:auto}.admin-panel h2{margin-top:0}table{width:100%;border-collapse:collapse;min-width:720px}td,th{padding:12px;border-bottom:1px solid #eee;text-align:right}.muted{color:#777;font-size:13px}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-form label{display:grid;gap:6px}.admin-form input,.admin-form select,.status-select{padding:11px;border:1px solid #ddd;border-radius:9px;font:inherit}.admin-form .wide{grid-column:1/-1}.admin-login{max-width:420px;margin:60px auto}.admin-login form{display:grid;gap:12px}.admin-login label{display:grid;gap:6px}.admin-login input{padding:12px;border:1px solid #ddd;border-radius:9px;font:inherit}.admin-message{font-size:13px;color:#8b4b22;min-height:20px}.status-select{max-width:150px;padding:7px}@media(max-width:650px){.admin-grid{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}}
-  </style>
+  
+    html.theme-dark body{background:#111713;color:#eef3eb;color-scheme:dark}
+    html.theme-dark .admin-stat,html.theme-dark .admin-panel{background:#171d19;color:#eef3eb;border-color:#354238}
+    html.theme-dark td,html.theme-dark th{border-color:#354238}
+    html.theme-dark .muted,html.theme-dark .admin-note,html.theme-dark .admin-panel-head p{color:#aab5a8}
+    html.theme-dark .admin-form input,html.theme-dark .admin-form select,html.theme-dark .admin-form textarea,html.theme-dark .admin-login input,html.theme-dark .status-select{background:#202922;color:#eef3eb;border-color:#465448}
+    html.theme-dark .admin-message{color:#e7b78a}
+    html.theme-dark .admin-wrap .btn:not(.btn-dark){background:#202922;color:#eef3eb;border-color:#465448}
+      </style>
 </head>
 <body>
 <main class="admin-wrap">
-  <header class="admin-head"><div><div class="section-kicker">STEP SECURE CONTROL</div><h1>پنل مدیریت فروشگاه</h1><p class="muted" id="adminIdentity">برای ادامه وارد حساب مدیریتی شوید.</p></div><div><a class="btn btn-dark" href="index.html">بازگشت به فروشگاه</a> <button class="btn" id="adminLogout" hidden>خروج</button></div></header>
+  <header class="admin-head"><div><div class="section-kicker">STEP SECURE CONTROL</div><h1>پنل مدیریت فروشگاه</h1><p class="muted" id="adminIdentity">برای ادامه وارد حساب مدیریتی شوید.</p></div><div><button class="btn" id="adminThemeToggle" type="button" aria-label="تغییر حالت نمایش">◐</button> <a class="btn btn-dark" href="index.html">بازگشت به فروشگاه</a> <button class="btn" id="adminLogout" hidden>خروج</button></div></header>
   <section class="admin-login admin-panel" id="adminLogin"><h2>ورود مدیر</h2><form id="adminLoginForm"><label>ایمیل<input id="adminEmail" type="email" required autocomplete="username"></label><label>رمز عبور<input id="adminPassword" type="password" required autocomplete="current-password"></label><button class="btn btn-dark" type="submit">ورود امن</button><p id="adminLoginMessage" class="admin-message"></p></form></section>
   <section id="adminDashboard" hidden>
     <div class="admin-grid"><div class="admin-stat">محصولات<b id="statProducts">۰</b></div><div class="admin-stat">کل سفارش‌ها<b id="statOrders">۰</b></div><div class="admin-stat">سفارش‌های در انتظار<b id="statPending">۰</b></div></div>
@@ -27,4 +43,32 @@
 </main>
 <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
 <script type="module" src="admin.js"></script>
+
+<script>
+  (() => {
+    const button = document.getElementById('adminThemeToggle');
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    let mode = 'system';
+    try { const saved = localStorage.getItem('step_theme'); if (['system','light','dark'].includes(saved)) mode = saved; } catch {}
+    const apply = () => {
+      const dark = mode === 'dark' || (mode === 'system' && media.matches);
+      document.documentElement.classList.toggle('theme-dark', dark);
+      if (button) {
+        const next = mode === 'system' ? 'light' : mode === 'light' ? 'dark' : 'system';
+        const names = {system:'سیستم',light:'روشن',dark:'تیره'};
+        button.textContent = mode === 'system' ? '◐' : mode === 'light' ? '☾' : '☀';
+        button.title = 'حالت فعلی: ' + names[mode] + '؛ تغییر به ' + names[next];
+        button.setAttribute('aria-label', button.title);
+        button.setAttribute('aria-pressed', String(mode === 'dark'));
+      }
+    };
+    apply();
+    media.addEventListener('change', apply);
+    button?.addEventListener('click', () => {
+      if (mode === 'system') mode = 'light'; else if (mode === 'light') mode = 'dark'; else mode = 'system';
+      try { localStorage.setItem('step_theme', mode); } catch {}
+      apply();
+    });
+  })();
+</script>
 </body></html>
