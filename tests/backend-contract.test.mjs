@@ -5,7 +5,7 @@ const sql=readFileSync(new URL('../supabase/schema.sql',import.meta.url),'utf8')
 const api=readFileSync(new URL('../supabase/step-api.js',import.meta.url),'utf8');
 test('schema contains all core commerce tables',()=>{
   for(const name of ['profiles','categories','products','product_variants','addresses','orders','order_items','payments','newsletter_subscribers'])
-    assert.match(sql,new RegExp(`create table if not exists public\\.${name}\b`));
+    assert.match(sql,new RegExp(`create table if not exists public\\.${name}\\b`));
 });
 test('checkout is server priced, stock locked and idempotent',()=>{
   assert.match(sql,/for update/i); assert.match(sql,/pg_advisory_xact_lock/i);
@@ -17,7 +17,7 @@ test('sensitive tables use RLS and client cannot write orders',()=>{
   assert.doesNotMatch(sql,/grant\s+(insert|all)[^;]*\bon\s+public\.orders\b/i);
 });
 test('browser API exposes auth, catalog, checkout and customer order reads',()=>{
-  for(const method of ['signUp','signIn','catalog','saveAddress','createOrder','myOrders','subscribe']) assert.match(api,new RegExp(`\b${method}\\s*\\(`));
+  for(const method of ['signUp','signIn','catalog','saveAddress','createOrder','myOrders','subscribe']) assert.match(api,new RegExp(`\\b${method}\\s*\\(`));
 });
 test('legacy checkout overload is removed and old permissive policies are cleared',()=>{
   assert.match(sql,/drop function if exists public\.create_order\(uuid,jsonb,uuid\)/i);
