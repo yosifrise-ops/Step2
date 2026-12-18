@@ -35,7 +35,7 @@
 ### Medium/High — توابع SECURITY DEFINER قابل اجرا
 - شواهد: advisorها دو تابع anon-accessible و شش تابع authenticated-accessible را گزارش می‌کنند. تعریف توابع و ACL آنها خوانده شد.
 - تحلیل: همه توابع الزاماً آسیب‌پذیر نیستند؛ بیشترشان auth.uid() و نقش سمت سرور را بررسی می‌کنند. is_staff() عمداً برای RLS کاتالوگ به anon نیاز دارد و null بودن auth.uid() به false منتهی می‌شود. اما subscribe_newsletter(text) بدون ثبت رضایت، ایمیل را فعال می‌کند و فرانت‌اند فعلی آن را فراخوانی نمی‌کند.
-- اقدام: لغو EXECUTE تابع خبرنامه در پیش‌نویس SQL پیشنهاد شده؛ is_staff() حفظ می‌شود.
+- اقدام: تابع خبرنامه در پیش‌نویس ACL لغو نمی‌شود، چون helper موجود در supabase/step-api.js هنوز آن را فراخوانی می‌کند. باید قرارداد RPC و helper هم‌زمان به ثبت رضایت صریح ارتقا یابند؛ is_staff() برای RLS حفظ می‌شود.
 
 ### Medium — اختلاف تاریخچه migration
 - شواهد: چهار migration در Supabase ثبت شده‌اند: initial schema، email delivery events، harden function permissions و product feedback. در Git فقط migration ایمیل در مسیر migrations دیده می‌شود؛ schema.sql به‌تنهایی جایگزین تاریخچه نسخه‌بندی‌شده نیست.
