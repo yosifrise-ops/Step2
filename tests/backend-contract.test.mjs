@@ -156,7 +156,7 @@ test('database privilege hardening remains a non-destructive draft with rollback
  const draft=readFileSync(new URL('../supabase/drafts/20261218_least_privilege_review.sql',import.meta.url),'utf8');
  assert.match(draft,/revoke truncate, references, trigger, maintain[\\s\\S]*?from anon, authenticated/i);
  assert.match(draft,/alter default privileges for role supabase_admin in schema public[\\s\\S]*?revoke all on tables from anon, authenticated/i);
- assert.match(draft,/revoke all on function public\\.subscribe_newsletter\\(text\\)[\\s\\S]*?from public, anon, authenticated/i);
+ assert.match(draft,/Do not revoke public\\.subscribe_newsletter\\(text\\)/i);
  assert.match(draft,/public\\.is_staff\\(\\)[\\s\\S]*?current public catalog RLS policies/i);
  assert.match(draft,/ROLLBACK NOTES/);
  assert.doesNotMatch(draft,/\\b(drop table|truncate table|delete from)\\b/i);
