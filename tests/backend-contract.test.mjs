@@ -157,7 +157,7 @@ test('database privilege hardening remains a non-destructive draft with rollback
  assert.match(draft,/revoke truncate, references, trigger, maintain[\s\S]*?from anon, authenticated/i);
  assert.match(draft,/alter default privileges for role supabase_admin in schema public[\s\S]*?revoke all on tables from anon, authenticated/i);
  assert.match(draft,/Do not revoke public\\.subscribe_newsletter\\(text\\)/i);
- assert.match(draft,/public\\.is_staff\\(\\)[\s\S]*?current public catalog RLS policies/i);
+ assert.match(draft,/public\.is_staff\(\)[\s\S]*?current public catalog RLS policies/i);
  assert.match(draft,/ROLLBACK NOTES/);
  assert.doesNotMatch(draft,/\b(drop table|truncate table|delete from)\b/i);
 });
