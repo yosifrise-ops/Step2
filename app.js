@@ -348,6 +348,7 @@ $('#checkoutForm').onsubmit=async event=>{
  finally{if(submit)submit.disabled=false;}
 };
 $('#joinClub').onclick=event=>{event.preventDefault();$('#newsletterForm')?.scrollIntoView({behavior:'smooth',block:'center'});$('#newsletterForm input')?.focus({preventScroll:true});};
+// برای عضویت واقعی در خبرنامه باید اتصال سمت سرور فراهم شود؛ ثبت محلی مرورگر عضویت واقعی نیست.
 // Newsletter signup is intentionally omitted from the current storefront release.
 
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();});
