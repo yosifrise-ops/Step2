@@ -40,11 +40,11 @@ alter default privileges for role supabase_admin in schema public
 alter default privileges for role postgres in schema public
   revoke all on functions from public, anon, authenticated;
 
--- Newsletter RPC is not called by the current storefront. It accepts arbitrary
--- email addresses without a consent record; marketing signup is disabled until
--- consent capture and unsubscribe handling are implemented.
-revoke all on function public.subscribe_newsletter(text)
-from public, anon, authenticated;
+-- Do not revoke public.subscribe_newsletter(text) in this ACL-only draft:
+-- supabase/step-api.js still exposes a helper that calls it. The function is
+-- nevertheless a consent gap because it activates addresses without storing
+-- consent evidence. Replace the RPC contract and client helper together in a
+-- separately tested change before enabling marketing signup.
 
 commit;
 
