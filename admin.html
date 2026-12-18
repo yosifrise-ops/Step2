@@ -63,7 +63,7 @@
       }
     };
     apply();
-    if (mode === 'system') media.addEventListener('change', apply);
+    media.addEventListener('change', apply);
     button?.addEventListener('click', () => {
       if (mode === 'system') mode = 'light'; else if (mode === 'light') mode = 'dark'; else mode = 'system';
       try { localStorage.setItem('step_theme', mode); } catch {}
