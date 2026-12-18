@@ -386,3 +386,37 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){.wrap{width:min(100% - 36px,720px)}.site-header{padding-inline:18px;height:74px}.main-nav{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}.hero{padding-block:36px;gap:28px}.hero-visual{min-height:370px}.category-strip{padding-block:60px 40px}.shop-section{padding-block:60px}.story-section{gap:28px}.header-actions{gap:6px}.font-picker{display:none}}
 @media(max-width:600px){body{font-size:14px}.wrap{width:calc(100% - 28px)}.announcement{font-size:10px;padding-inline:8px}.site-header{height:66px;padding-inline:12px}.brand{font-size:20px}.brand-mark{width:32px;height:32px;border-radius:10px}.header-actions .icon-btn{min-width:36px;min-height:36px}.cart-trigger{min-width:38px;padding:7px}.cart-trigger span{display:none}.hero{padding-block:28px 34px;min-height:auto}.hero h1{font-size:clamp(42px,12vw,60px);letter-spacing:-1.8px;margin:15px 0}.hero-copy>p{font-size:14px}.hero-visual{min-height:300px;border-radius:22px}.hero-shoes{padding:28px 10px 42px!important;gap:2px!important}.hero-shoe-card{padding:3px!important}.hero-shoe-card figcaption{font-size:10px}.hero-meta{gap:18px}.trust-strip{padding:15px;gap:13px;grid-template-columns:1fr 1fr}.trust-item{gap:8px}.trust-icon{width:34px;height:34px}.category-grid{grid-template-columns:1fr 1fr;gap:10px}.category-tile{min-height:150px;padding:16px;border-radius:16px}.category-tile b{font-size:19px}.section-heading h2,.story-copy h2,.club-copy h2,.feedback-heading h2{font-size:30px}.shop-toolbar{padding:9px;gap:9px}.toolbar-right{width:100%;display:flex}.toolbar-right>*{flex:1;min-width:0}.shop-layout{display:block}.filters{margin-bottom:18px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card,.product-item,.product{border-radius:15px!important}.club-card{border-radius:20px}.story-section{padding-block:35px 65px}.footer-top{gap:26px}.footer-bottom{gap:12px;flex-direction:column}.drawer{width:min(92vw,420px)}.modal-wrap .modal{width:calc(100% - 24px);max-height:90vh;overflow:auto}.floating-back{bottom:14px;left:14px}.feedback-panel{padding:18px}.feedback-stars button{min-width:40px;min-height:50px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* ARSAL mobile + theme contrast fixes — based on supplied device screenshots */
+.theme-dark .product-image{background:#292d27}
+.theme-dark .product-image img{mix-blend-mode:normal;filter:none}
+.theme-dark .drawer,.theme-dark .modal{background:var(--white);color:var(--ink);border-color:var(--line)}
+.theme-dark .modal-product-info p,.theme-dark .account-modal p,.theme-dark .account-modal small{color:var(--muted)}
+.theme-dark .modal-close,.theme-dark .close-btn{background:#30352e;color:var(--ink);border:1px solid var(--line)}
+.theme-dark .size-options button{border-color:var(--line);color:var(--ink)}
+.theme-dark .size-options button.selected{background:var(--arsal-accent);border-color:var(--arsal-accent);color:#fff}
+.theme-dark .variant-option{background:#292d27;color:var(--ink);border-color:var(--line)}
+.theme-dark .variant-option.selected{border-color:var(--arsal-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--arsal-accent) 24%,transparent)}
+@media(max-width:600px){
+  .hero-copy{width:100%;min-width:0}
+  .hero h1{max-width:100%;font-size:clamp(34px,10vw,48px);line-height:1.45;letter-spacing:-.8px;overflow-wrap:anywhere}
+  .hero-copy>p{max-width:100%;font-size:13px;line-height:2}
+  .hero-actions{flex-wrap:wrap;gap:14px}
+  .product-modal #modalContent{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:34px}
+  .modal-wrap{padding:10px;align-items:center}
+  .modal-wrap .modal{width:100%;max-height:min(92dvh,900px);padding:16px;overflow-y:auto;overscroll-behavior:contain;border-radius:20px}
+  .product-modal .modal-product-image{width:100%;height:auto;max-height:34dvh;aspect-ratio:1.35/1;object-fit:contain;border-radius:14px}
+  .product-modal .modal-product-info h2{font-size:clamp(19px,5vw,24px);line-height:1.5}
+  .product-modal .modal-product-info p{font-size:13px;line-height:1.9}
+  .product-modal .selector-label{display:block;margin-top:12px}
+  .product-modal .size-options button{min-width:44px;min-height:44px}
+  .product-modal .variant-option{min-height:44px}
+}
+@media(max-width:380px){
+  .hero h1{font-size:clamp(32px,9.5vw,40px);letter-spacing:-.5px}
+  .site-header{padding-inline:8px}
+  .header-actions{gap:0}
+  .header-actions .icon-btn{min-width:32px;min-height:34px}
+  .brand{font-size:18px;gap:7px}
+}
