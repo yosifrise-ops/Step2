@@ -7,12 +7,12 @@
 - RLS برای جداسازی داده‌های مشتری و محدودکردن عملیات کاتالوگ به نقش‌های مجاز.
 - ثبت سفارش در تراکنش PostgreSQL با قیمت سمت سرور، قفل موجودی، کنترل مقدار، جلوگیری از تکرار کلید سفارش و محاسبه هزینه ارسال در سرور.
 - bucket تصاویر محصولات با خواندن عمومی و نوشتن محدود به کارکنان کاتالوگ.
-- API ماژولار در `supabase/step-api.js` برای ثبت‌نام، ورود، کاتالوگ، نشانی، سفارش و خبرنامه.
+- API ماژولار در `supabase/step-api.js` برای ثبت‌نام، ورود، کاتالوگ، نشانی، سفارش و helper خبرنامه؛ رابط ثبت‌نام خبرنامه تا تکمیل ثبت رضایت و لغو عضویت غیرفعال است.
 - `seed.sql` برای ساخت کاتالوگ نمونه. تعداد موجودی‌های آن صرفاً نمونه است و قبل از فروش باید اصلاح شود.
 
 ## راه‌اندازی یک‌باره (نیازمند مالک حساب)
 1. یک پروژه Supabase بسازید یا پروژه موجود خود را انتخاب کنید.
-2. از بخش SQL Editor، تمام `supabase/schema.sql` را اجرا کنید.
+2. `supabase/schema.sql` فقط برای یک پروژه کاملاً خالی و تازه است. روی پروژه STEP موجود یا Production آن را دوباره اجرا نکنید.
 3. در صورت تمایل برای محصولات نمایشی، `supabase/seed.sql` را اجرا کنید.
 4. از Project Settings → API، Project URL و کلید `publishable` یا `anon` را بردارید.
 5. `supabase/config.example.js` را به `supabase/config.js` کپی کنید و فقط همان URL و کلید عمومی را در آن قرار دهید.
@@ -73,7 +73,7 @@
 
 پیش‌نیازها:
 1. بررسی کنید پروژه Supabase فعال و شامل جدول‌های STEP باشد. ابزارهای متصل فعلی ممکن است به پروژه دیگری یا هیچ پروژه‌ای دسترسی نداشته باشند؛ فقط بر اساس داشبورد واقعی مالک تصمیم بگیرید.
-2. migration `supabase/migrations/202612170001_email_delivery_events.sql` را پس از بازبینی در محیط تست و سپس محیط اصلی اعمال کنید. این فایل را به‌جای `schema.sql` اجرا کنید؛ schema اصلی را روی دیتابیس راه‌اندازی‌شده دوباره اجرا نکنید.
+2. migration `supabase/migrations/202612170001_email_delivery_events.sql` در مخزن موجود است، اما تاریخچه migrationهای live با فایل‌های Git کامل تطبیق ندارد. تا reconcile شدن تاریخچه و آزمایش در یک پروژه staging مستقل، آن را نه در Production و نه در دیتابیس فعلی اجرا نکنید. این فایل جایگزین `schema.sql` نیست.
 3. در Supabase، secrets زیر را برای Edge Functions ثبت کنید: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`, `SITE_URL`, `ALLOWED_ORIGINS`.
 4. ایمیل فرستنده را در Brevo تأیید کنید.
 5. تابع `brevo-order-confirmation` را deploy کنید. `verify_jwt = true` در `supabase/config.toml` تنظیم شده است.
