@@ -101,3 +101,10 @@
 - پیش‌نویس اصلاح حداقل دسترسی دیتابیس: `supabase/drafts/20261218_least_privilege_review.sql`
 
 فایل SQL بالا migration اجرایی نیست و عمداً در مسیر `supabase/drafts` نگهداری شده است. این فایل روی Production اجرا نشده؛ پیش از تبدیل به migration باید ACLها، مالکیت اشیا و تاریخچه migrationها در محیط staging تطبیق داده شوند.
+
+
+## نقشه معماری و عملیات انتشار
+
+- [نقشه معماری STEP2](docs/STEP2-ARCHITECTURE-FA.md)
+- [چک‌لیست انتشار و بازگشت](docs/STEP2-RELEASE-CHECKLIST-FA.md)
+- [گزارش ممیزی فنی و امنیتی](docs/STEP2-TECHNICAL-AUDIT-2026-12-18.md)
