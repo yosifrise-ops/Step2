@@ -12,6 +12,36 @@ let products = [
   {id:7,name:'کفش رانینگ اِلِیت',brand:'NIKE',category:'مردانه',price:6250000,oldPrice:7100000,rating:4.8,reviews:36,colors:['مشکی','قرمز'],swatches:['#171717','#cf4038'],sizes:[40,41,42,43,44],stock:4,badge:'تخفیف ویژه',image:'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=85',description:'برای تمرین‌های جدی‌تر؛ با طراحی پویا و ساختار پشتیبان پا.'},
   {id:8,name:'اسنیکر مینیمال اِرا',brand:'VANS',category:'زنانه',price:3150000,oldPrice:null,rating:4.6,reviews:29,colors:['سفید','کرم'],swatches:['#f4f4ef','#c9b99b'],sizes:[36,37,38,39,40],stock:11,badge:'',image:'https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=800&q=85',description:'فرم مینیمال و رنگ آرام برای ترکیب با استایل‌های متنوع.'},
   {id:9,name:'کتانی تراکشن',brand:'UNDER ARMOUR',category:'ورزشی',price:4490000,oldPrice:null,rating:4.7,reviews:64,colors:['مشکی','سفید'],swatches:['#171717','#f4f4ef'],sizes:[40,41,42,43,44],stock:7,badge:'',image:'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=85',description:'گزینه‌ای مقاوم برای تمرین و فعالیت روزانه با طراحی اسپرت.'}
+  // Twenty additional, distinct preview-only catalog concepts (IDs 10–29).
+  ...[
+    ['آرک مینیمال','STEP ATELIER','روزمره',3690000,'#e7dfd2','photo-1542291026-7eec264c27ff'],
+    ['مونولیت رانر','STEP FORM','ورزشی',5290000,'#292929','photo-1539185441755-769473a23570'],
+    ['استودیو لو','STEP ATELIER','زنانه',3990000,'#d8c9b5','photo-1525966222134-fcfa99b8ae77'],
+    ['کورت کلاسیک','STEP FORM','مردانه',3490000,'#f1eee8','photo-1552346154-21d32810aba3'],
+    ['دِی‌لایت واک','STEP MOVE','روزمره',3190000,'#c7b9a5','photo-1495555961986-6d4c1ecb7be3'],
+    ['اِیرو فریم','STEP MOVE','ورزشی',5590000,'#b7b7b2','photo-1552674605-db6ffd4facb5'],
+    ['سافت لاین','STEP ATELIER','زنانه',4290000,'#e8d8c4','photo-1543163521-1bf539c55dd2'],
+    ['اربن کورت','STEP FORM','مردانه',3790000,'#6d6a64','photo-1520256862855-398228c41684'],
+    ['تِرِیل اِج','STEP MOVE','ورزشی',5890000,'#77796c','photo-1556906781-9a412961c28c'],
+    ['وِیفِر لو','STEP ATELIER','زنانه',4090000,'#d9d0c2','photo-1514989940723-e8e51635b782'],
+    ['کِیوس لِدِر','STEP ATELIER','روزمره',4590000,'#8a7562','photo-1542291026-7eec264c27ff'],
+    ['نوا اسپرت','STEP MOVE','ورزشی',4990000,'#b9b8b2','photo-1539185441755-769473a23570'],
+    ['فُرم ۰۱','STEP FORM','مردانه',3890000,'#d8d1c5','photo-1552346154-21d32810aba3'],
+    ['اِسکِیپ لایت','STEP MOVE','روزمره',3390000,'#b7afa2','photo-1495555961986-6d4c1ecb7be3'],
+    ['اِلیس فِم','STEP ATELIER','زنانه',4390000,'#e2d5c6','photo-1543163521-1bf539c55dd2'],
+    ['پالس ران','STEP MOVE','ورزشی',5690000,'#555b59','photo-1552674605-db6ffd4facb5'],
+    ['سیتی اِج','STEP FORM','مردانه',3590000,'#c8c0b5','photo-1520256862855-398228c41684'],
+    ['کلاود واک','STEP MOVE','روزمره',3290000,'#e4ded4','photo-1514989940723-e8e51635b782'],
+    ['آرک فِم','STEP ATELIER','زنانه',4190000,'#b8aa98','photo-1525966222134-fcfa99b8ae77'],
+    ['اِندور پرو','STEP MOVE','ورزشی',6090000,'#41413d','photo-1556906781-9a412961c28c']
+  ].map(([name,brand,category,price,swatch,photo],index)=>({
+    id:index+10,name,brand,category,price,oldPrice:null,rating:0,reviews:0,
+    colors:['کرم','مشکی'],swatches:[swatch,'#242321'],
+    sizes:category==='زنانه'?[36,37,38,39,40]:[39,40,41,42,43,44],
+    stock:5,badge:'',image:`https://images.unsplash.com/${photo}?auto=format&fit=crop&w=900&q=88`,
+    description:'مدلی مفهومی از کالکشن نمایشی STEP؛ مشخصات و موجودی آن نمونه و صرفاً برای پیش‌نمایش طراحی است.'
+  }))
+
  ];
 
 // If Supabase is configured, the shared database becomes the source of truth for catalog data.
