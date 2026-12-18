@@ -5,7 +5,7 @@ const sql=readFileSync(new URL('../supabase/schema.sql',import.meta.url),'utf8')
 const api=readFileSync(new URL('../supabase/step-api.js',import.meta.url),'utf8');
 test('schema contains all core commerce tables',()=>{
   for(const name of ['profiles','categories','products','product_variants','addresses','orders','order_items','payments','newsletter_subscribers'])
-    assert.match(sql,new RegExp(`create table if not exists public\\.${name}\\b`));
+    assert.match(sql,new RegExp(`create table if not exists public\\.${name}\b`));
 });
 test('checkout is server priced, stock locked and idempotent',()=>{
   assert.match(sql,/for update/i); assert.match(sql,/pg_advisory_xact_lock/i);
@@ -17,7 +17,7 @@ test('sensitive tables use RLS and client cannot write orders',()=>{
   assert.doesNotMatch(sql,/grant\s+(insert|all)[^;]*\bon\s+public\.orders\b/i);
 });
 test('browser API exposes auth, catalog, checkout and customer order reads',()=>{
-  for(const method of ['signUp','signIn','catalog','saveAddress','createOrder','myOrders','subscribe']) assert.match(api,new RegExp(`\\b${method}\\s*\\(`));
+  for(const method of ['signUp','signIn','catalog','saveAddress','createOrder','myOrders','subscribe']) assert.match(api,new RegExp(`\b${method}\\s*\\(`));
 });
 test('legacy checkout overload is removed and old permissive policies are cleared',()=>{
   assert.match(sql,/drop function if exists public\.create_order\(uuid,jsonb,uuid\)/i);
@@ -154,12 +154,12 @@ test('fulfillment RPC requires verified payment and enforces forward transitions
 
 test('database privilege hardening remains a non-destructive draft with rollback guidance',()=>{
  const draft=readFileSync(new URL('../supabase/drafts/20261218_least_privilege_review.sql',import.meta.url),'utf8');
- assert.match(draft,/revoke truncate, references, trigger, maintain[\\s\\S]*?from anon, authenticated/i);
- assert.match(draft,/alter default privileges for role supabase_admin in schema public[\\s\\S]*?revoke all on tables from anon, authenticated/i);
+ assert.match(draft,/revoke truncate, references, trigger, maintain[\s\S]*?from anon, authenticated/i);
+ assert.match(draft,/alter default privileges for role supabase_admin in schema public[\s\S]*?revoke all on tables from anon, authenticated/i);
  assert.match(draft,/Do not revoke public\\.subscribe_newsletter\\(text\\)/i);
- assert.match(draft,/public\\.is_staff\\(\\)[\\s\\S]*?current public catalog RLS policies/i);
+ assert.match(draft,/public\\.is_staff\\(\\)[\s\S]*?current public catalog RLS policies/i);
  assert.match(draft,/ROLLBACK NOTES/);
- assert.doesNotMatch(draft,/\\b(drop table|truncate table|delete from)\\b/i);
+ assert.doesNotMatch(draft,/\b(drop table|truncate table|delete from)\b/i);
 });
 
 
@@ -167,7 +167,7 @@ test('Brevo order email retries atomically claim failed or stale events',()=>{
  const fn=readFileSync(new URL('../supabase/functions/brevo-order-confirmation/index.ts',import.meta.url),'utf8');
  assert.match(fn,/select\("id,status,attempts,updated_at"\)/);
  assert.match(fn,/lt\("updated_at", staleSendingBefore\)/);
- assert.match(fn,/eq\("status", "failed"\)[\\s\\S]*?select\("id"\)\.maybeSingle\(\)/);
+ assert.match(fn,/eq\("status", "failed"\)[\s\S]*?select\("id"\)\.maybeSingle\(\)/);
  assert.match(fn,/error\.code !== "23505"/);
  assert.match(fn,/EMAIL_STATUS_PENDING/);
 });
