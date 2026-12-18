@@ -171,3 +171,11 @@ test('Brevo order email retries atomically claim failed or stale events',()=>{
  assert.match(fn,/error\.code !== "23505"/);
  assert.match(fn,/EMAIL_STATUS_PENDING/);
 });
+
+
+test('admin product prices cannot overflow safe integer conversion to IRR',()=>{
+ const admin=readFileSync(new URL('../admin.js',import.meta.url),'utf8');
+ assert.match(admin,/maxToman=Math\.floor\(Number\.MAX_SAFE_INTEGER\/10\)/);
+ assert.match(admin,/priceToman>maxToman/);
+ assert.match(admin,/compareToman>maxToman/);
+});
