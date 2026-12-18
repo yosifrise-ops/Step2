@@ -5,7 +5,7 @@
   <title>مدیریت ARSAL</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101510">
   <script>
     try {
-      const savedTheme = localStorage.getItem('step_theme') || 'system';
+      const savedTheme = localStorage.getItem('arsal_theme') || localStorage.getItem('step_theme') || 'system';
       const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       if (savedTheme === 'dark' || (savedTheme === 'system' && systemDark)) document.documentElement.classList.add('theme-dark');
     } catch {}
@@ -49,7 +49,7 @@
     const button = document.getElementById('adminThemeToggle');
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     let mode = 'system';
-    try { const saved = localStorage.getItem('step_theme'); if (['system','light','dark'].includes(saved)) mode = saved; } catch {}
+    try { const saved = localStorage.getItem('arsal_theme') || localStorage.getItem('step_theme'); if (['system','light','dark'].includes(saved)) mode = saved; } catch {}
     const apply = () => {
       const dark = mode === 'dark' || (mode === 'system' && media.matches);
       document.documentElement.classList.toggle('theme-dark', dark);
@@ -66,7 +66,7 @@
     media.addEventListener('change', apply);
     button?.addEventListener('click', () => {
       if (mode === 'system') mode = 'light'; else if (mode === 'light') mode = 'dark'; else mode = 'system';
-      try { localStorage.setItem('step_theme', mode); } catch {}
+      try { localStorage.setItem('arsal_theme', mode); } catch {}
       apply();
     });
   })();

@@ -109,7 +109,7 @@ test('theme supports persisted light, dark and system preferences without initia
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const enhancements=readFileSync(new URL('../react-enhancements.js',import.meta.url),'utf8');
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
- assert.match(html,/localStorage\.getItem\('step_theme'\)/);
+ assert.match(html,/localStorage\.getItem\('arsal_theme'\)/);
  assert.match(html,/prefers-color-scheme: dark/);
  assert.match(enhancements,/\['system','light','dark'\]/);
  assert.match(enhancements,/media\.addEventListener\('change',apply\)/);
@@ -136,7 +136,7 @@ test('storefront avoids unsupported catalog, returns and payment claims',()=>{
 test('admin route shares persistent light dark and system theme settings',()=>{
  const html=readFileSync(new URL('../admin.html',import.meta.url),'utf8');
  assert.match(html,/id="adminThemeToggle"/);
- assert.match(html,/localStorage\.getItem\('step_theme'\)/);
+ assert.match(html,/localStorage\.getItem\('arsal_theme'\)/);
  assert.match(html,/html\.theme-dark \.admin-panel/);
  assert.match(html,/media\.addEventListener\('change', apply\)/);
 });
