@@ -6,6 +6,17 @@
   <style>
     body{background:#f4f3ed}.admin-wrap{max-width:1180px;margin:36px auto;padding:18px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.admin-stat,.admin-panel{background:#fff;border:1px solid #e6e5dc;border-radius:16px;padding:20px}.admin-stat b{font-size:26px;display:block;margin-top:8px}.admin-panel{margin:18px 0;overflow:auto}.admin-panel h2{margin-top:0}table{width:100%;border-collapse:collapse;min-width:720px}td,th{padding:12px;border-bottom:1px solid #eee;text-align:right}.muted{color:#777;font-size:13px}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-form label{display:grid;gap:6px}.admin-form input,.admin-form select,.status-select{padding:11px;border:1px solid #ddd;border-radius:9px;font:inherit}.admin-form .wide{grid-column:1/-1}.admin-login{max-width:420px;margin:60px auto}.admin-login form{display:grid;gap:12px}.admin-login label{display:grid;gap:6px}.admin-login input{padding:12px;border:1px solid #ddd;border-radius:9px;font:inherit}.admin-message{font-size:13px;color:#8b4b22;min-height:20px}.status-select{max-width:150px;padding:7px}@media(max-width:650px){.admin-grid{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}}
   </style>
+  <script>
+    window.sentryOnLoad = function () {
+      Sentry.init({
+        environment: location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'development' : 'production',
+        release: 'step@2.0.0',
+        tracesSampleRate: 0.1,
+        sendDefaultPii: false
+      });
+    };
+  </script>
+  <script src="https://js.sentry-cdn.com/58c0e203d058a9dd807827335217d3eb.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
 <main class="admin-wrap">
