@@ -103,3 +103,15 @@ test('auth redirects preserve the deployed project path',()=>{
  const api=readFileSync(new URL('../supabase/step-api.js',import.meta.url),'utf8');
  assert.match(api,/new URL\('\.\/',window\.location\.href\)\.toString\(\)/);
 });
+
+
+test('theme supports persisted light, dark and system preferences without initial flash',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const enhancements=readFileSync(new URL('../react-enhancements.js',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(html,/localStorage\.getItem\('step_theme'\)/);
+ assert.match(html,/prefers-color-scheme: dark/);
+ assert.match(enhancements,/\['system','light','dark'\]/);
+ assert.match(enhancements,/media\.addEventListener\('change',apply\)/);
+ assert.match(css,/color-scheme:dark/);
+});
