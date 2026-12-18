@@ -115,3 +115,19 @@ test('theme supports persisted light, dark and system preferences without initia
  assert.match(enhancements,/media\.addEventListener\('change',apply\)/);
  assert.match(css,/color-scheme:dark/);
 });
+
+
+test('live catalog hides rating filters and sorting when no verified review data exists',()=>{
+ const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
+ assert.match(app,/products\.some\(product => Number\(product\.rating\) > 0 && Number\(product\.reviews\) > 0\)/);
+ assert.match(app,/ratingGroup\.hidden = !hasRatings/);
+ assert.match(app,/ratingOption\.disabled = !hasRatings/);
+});
+
+test('storefront avoids unsupported catalog, returns and payment claims',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.doesNotMatch(html,/۲۵۰\+/);
+ assert.doesNotMatch(html,/۷ روز فرصت بازگشت/);
+ assert.match(html,/پرداخت آنلاین/);
+ assert.match(html,/درگاه هنوز متصل نیست/);
+});
