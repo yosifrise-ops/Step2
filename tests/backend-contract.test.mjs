@@ -79,7 +79,7 @@ test('Brevo order confirmation is authenticated, server-side and idempotent',()=
  assert.match(fn,/email_delivery_events/);
  assert.match(migration,/unique \(order_id, event_type\)/i);
  assert.match(migration,/enable row level security/i);
- assert.match(migration,/revoke all on function public\.set_order_status\(uuid,text\) from public,anon/i);
+ assert.match(migration,/revoke all on table public\.email_delivery_events from public, anon, authenticated/i);
 });
 test('Brevo Edge Function requires JWT verification and secrets are examples only',()=>{
  const config=readFileSync(new URL('../supabase/config.toml',import.meta.url),'utf8');
