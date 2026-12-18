@@ -178,13 +178,13 @@ function renderProducts() {
   $('#resultCount').textContent = `${fa(list.length)} محصول از ${fa(products.length)} محصول`;
   $('#productGrid').innerHTML = list.map(p=>`
     <article class="product-card">
-      <div class="product-image" data-open="${p.id}">
+      <div class="product-image" data-open="${p.id}" role="button" tabindex="0" aria-label="مشاهده ${escapeHtml(p.name)}">
         <img src="${escapeHtml(safeImageUrl(p.image) || "image-fallback.svg")}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" data-product-image>
         ${p.badge?`<span class="product-badge">${escapeHtml(p.badge)}</span>`:''}
         ${p.oldPrice?`<span class="discount-badge">${fa(discountPercent(p))}٪</span>`:''}
         <button class="wish-btn ${wishlist.includes(p.id)?'active':''}" data-wish="${p.id}" aria-label="${wishlist.includes(p.id)?'حذف از':'افزودن به'} علاقه‌مندی‌ها" aria-pressed="${wishlist.includes(p.id)}">${wishlist.includes(p.id)?'♥':'♡'}</button>
       </div>
-      <div class="product-info"><div class="product-brand">${escapeHtml(p.brand)}</div><div class="product-name" data-open="${p.id}">${escapeHtml(p.name)}</div>
+      <div class="product-info"><div class="product-brand">${escapeHtml(p.brand)}</div><div class="product-name" data-open="${p.id}" role="button" tabindex="0">${escapeHtml(p.name)}</div>
         <div class="product-bottom"><div class="price">${money(p.price)} ${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:''}</div><span class="rating">${p.rating?`★ ${p.rating}`:'بدون امتیاز'}</span></div>
         <div class="product-colors" aria-label="رنگ‌های موجود">${p.swatches.map((color,i)=>`<i title="${escapeHtml(p.colors[i])}" style="background:${escapeHtml(color)}"></i>`).join('')}</div>
       </div><button class="quick-add" data-open="${p.id}">مشاهده و انتخاب سایز <span>←</span></button>
@@ -265,7 +265,7 @@ $('#productGrid').addEventListener('click',event=>{
   if(wishButton){const id=Number(wishButton.dataset.wish);wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];persist();renderProducts();renderWishlist();toast(wishlist.includes(id)?'به علاقه‌مندی‌ها اضافه شد.':'از علاقه‌مندی‌ها حذف شد.');return;}
   const openButton=event.target.closest('[data-open]'); if(openButton) openProduct(Number(openButton.dataset.open));
 });
-$('#productGrid').addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches('[data-open]')){event.preventDefault();openProduct(Number(event.target.dataset.open));}});
+$('#productGrid').addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches('[data-open][role="button"]')){event.preventDefault();openProduct(Number(event.target.dataset.open));}});
 $('#modalContent').addEventListener('click',event=>{
   const sizeButton=event.target.closest('[data-size]');
   if(sizeButton){selectedSize=Number(sizeButton.dataset.size);$$('.size-options button').forEach(button=>{const active=button===sizeButton;button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));});}
@@ -391,3 +391,16 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAll();}
 // Keep stale or malformed browser data from breaking the storefront.
 cart=cart.filter(item=>{const product=products.find(p=>p.id===item.id);return product&&product.sizes.includes(item.size)&&product.colors.includes(item.color)&&item.qty<=variantStock(product,item.size,item.color);});
 persist(); renderProducts(); renderCart(); renderWishlist();
+
+
+// A permanent back control: return in browser history when available, otherwise return to the storefront top.
+const stepBackButton = $('#stepBackButton');
+stepBackButton?.addEventListener('click', () => {
+  if (window.history.length > 1 && document.referrer && new URL(document.referrer).origin === window.location.origin) {
+    window.history.back();
+    return;
+  }
+  closeAll(false);
+  $('#mainNav')?.classList.remove('open');
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
