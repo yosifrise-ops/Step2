@@ -140,3 +140,13 @@ test('admin route shares persistent light dark and system theme settings',()=>{
  assert.match(html,/html\.theme-dark \.admin-panel/);
  assert.match(html,/media\.addEventListener\('change', apply\)/);
 });
+
+
+test('fulfillment RPC requires verified payment and enforces forward transitions',()=>{
+ const migration=readFileSync(new URL('../supabase/migrations/202612180001_require_paid_order_before_fulfillment.sql',import.meta.url),'utf8');
+ assert.match(migration,/p_status in \\(?'processing','shipped','delivered'\\)?[\\s\\S]*?v_current\\.payment_status <> 'paid'/i);
+ assert.match(migration,/raise exception 'PAYMENT_NOT_CONFIRMED'/);
+ assert.match(migration,/v_current\\.status <> 'processing'/);
+ assert.match(migration,/v_current\\.status <> 'shipped'/);
+ assert.match(migration,/revoke all on function public\\.set_order_status\\(uuid,text\\) from public,anon/i);
+});
