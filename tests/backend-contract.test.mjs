@@ -161,3 +161,13 @@ test('database privilege hardening remains a non-destructive draft with rollback
  assert.match(draft,/ROLLBACK NOTES/);
  assert.doesNotMatch(draft,/\\b(drop table|truncate table|delete from)\\b/i);
 });
+
+
+test('Brevo order email retries atomically claim failed or stale events',()=>{
+ const fn=readFileSync(new URL('../supabase/functions/brevo-order-confirmation/index.ts',import.meta.url),'utf8');
+ assert.match(fn,/select\("id,status,attempts,updated_at"\)/);
+ assert.match(fn,/lt\("updated_at", staleSendingBefore\)/);
+ assert.match(fn,/eq\("status", "failed"\)[\\s\\S]*?select\("id"\)\.maybeSingle\(\)/);
+ assert.match(fn,/error\.code !== "23505"/);
+ assert.match(fn,/EMAIL_STATUS_PENDING/);
+});
