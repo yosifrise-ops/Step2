@@ -76,8 +76,8 @@ npm run check
 
 فایل `.env.example` فقط نام متغیرها و placeholder دارد و برای نگهداری secret واقعی نیست. پس از تنظیم secrets، تابع `brevo-order-confirmation` را با Supabase CLI یا روش استقرار مورداعتماد خود deploy کنید. تنظیم `verify_jwt = true` در `supabase/config.toml` فعال است. ایمیل تأیید فقط پس از ثبت موفق سفارش و با JWT کاربر همان سفارش درخواست می‌شود. در صورت شکست ایمیل، سفارش حذف یا ناموفق اعلام نمی‌شود؛ وضعیت ایمیل در جدول ثبت می‌شود و می‌توان ارسال ناموفق را با فراخوانی مجدد تابع retry کرد.
 
-### انتشار در GitHub Pages
-Workflow در `.github/workflows/pages.yml` فقط فایل‌های لازم برای اجرای فرانت‌اند را منتشر می‌کند. در تنظیمات Repository → Pages، منبع انتشار را روی GitHub Actions قرار دهید. برای redirectهای Supabase Auth، دامنه نهایی و مسیرهای بازگشت را در Authentication → URL Configuration اضافه کنید. GitHub Pages فقط میزبان فایل‌های استاتیک است؛ اجرای Edge Function، نگهداری secretها، دیتابیس و احراز هویت امن همچنان در Supabase انجام می‌شود.
+### انتشار در GitHub Pages و Cloudflare Pages
+Workflow در `.github/workflows/pages.yml` فقط فایل‌های لازم برای اجرای فرانت‌اند را منتشر می‌کند. در تنظیمات Repository → Pages، منبع انتشار را روی GitHub Actions قرار دهید. پروژه Cloudflare Pages نیز از شاخه `main` منتشر می‌شود و پیش از انتشار فرمان‌های `npm run check` و `npm test` را اجرا می‌کند. برای redirectهای Supabase Auth، دامنه نهایی و مسیرهای بازگشت را در Authentication → URL Configuration اضافه کنید. میزبان‌های استاتیک فقط فایل‌های فرانت‌اند را ارائه می‌کنند؛ اجرای Edge Function، نگهداری secretها، دیتابیس و احراز هویت امن همچنان در Supabase انجام می‌شود.
 
 ### محدودیت‌هایی که نباید پنهان شوند
 - درگاه پرداخت آنلاین هنوز متصل نیست؛ وضعیت سفارش ثبت‌شده به‌معنای پرداخت موفق نیست.
