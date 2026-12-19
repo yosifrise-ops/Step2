@@ -115,3 +115,70 @@ h1,h2,h3,h4,.brand,.btn{font-family:"Estedad","Vazirmatn",sans-serif}
 .feedback-form{display:grid;gap:14px}.feedback-form label{display:grid;gap:7px;font-weight:600}.feedback-form input,.feedback-form textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--surface-soft);color:var(--ink);font:inherit}.feedback-form textarea{min-height:120px;resize:vertical}.feedback-status{text-align:center;min-height:24px;color:var(--muted)}
 @media(max-width:650px){.hero-shoes{padding:10%;gap:3px}.hero-shoe img{max-height:100px}.feedback-section{padding-block:55px}.feedback-stars button{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.hero-shoe{animation:none}}
+
+
+/* Dark theme: clear selected states and readable primary actions */
+.theme-dark .variant-option {
+  color: var(--ink);
+  background: #202922;
+  border-color: #58685b;
+}
+.theme-dark .variant-option.selected {
+  color: #f5f8ef;
+  background: #40533f;
+  border-color: #c5e879;
+  box-shadow: inset 0 0 0 1px #c5e879, 0 0 0 2px #c5e87930;
+}
+.theme-dark .size-options button {
+  color: var(--ink);
+  background: #202922;
+  border-color: #58685b;
+}
+.theme-dark .size-options button.selected {
+  color: #172019;
+  background: var(--lime);
+  border-color: var(--lime);
+  box-shadow: inset 0 0 0 1px #17201930, 0 0 0 2px #d8f36a35;
+}
+.theme-dark .size-options button:disabled {
+  color: #89958a;
+  background: #171d19;
+  border-color: #354238;
+}
+.theme-dark .btn-dark {
+  color: #172019;
+  background: var(--lime);
+}
+.theme-dark .btn-dark:hover {
+  color: #172019;
+  background: #c8e65c;
+}
+.theme-dark .filter-trigger,
+.theme-dark .toolbar-right select,
+.theme-dark .variant-option:focus-visible,
+.theme-dark .size-options button:focus-visible {
+  color: var(--ink);
+  border-color: #829b63;
+}
+.theme-dark .filter-group > label,
+.theme-dark .color-filters label,
+.theme-dark .filter-group h4,
+.theme-dark .selector-label,
+.theme-dark .modal-product-info p,
+.theme-dark .account-modal p,
+.theme-dark .account-modal small {
+  color: var(--muted);
+}
+.theme-dark .account-modal input,
+.theme-dark .checkout-modal select,
+.theme-dark .price-inputs input {
+  color: var(--ink);
+  background: #202922;
+  border-color: var(--line);
+}
+.theme-dark .checkout-summary,
+.theme-dark #otpWrap {
+  color: var(--ink);
+  background: var(--surface-soft);
+  border-color: var(--line);
+}
