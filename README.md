@@ -25,6 +25,15 @@
 - فروشگاه: `http://127.0.0.1:8000`
 - پنل مدیریت: `http://127.0.0.1:8000/admin.html`
 
+
+### تحلیل رفتار کاربران با PostHog
+
+- فروشگاه اصلی با PostHog Web Analytics یکپارچه شده است؛ بازدید صفحه، تعاملات قابل ثبت و Web Vitals در پروژه PostHog با میزبانی EU ارسال می‌شوند. پنل مدیریت عمداً از این کد رهگیری استفاده نمی‌کند.
+- برای فعال شدن رهگیری در GitHub Pages، در GitHub به **Settings → Secrets and variables → Actions → Variables → New repository variable** بروید و متغیر عمومی `POSTHOG_PROJECT_TOKEN` را با Project API token پروژه `Default project` تنظیم کنید. این مقدار کلید عمومی مخصوص دریافت رویدادهاست، نه کلید محرمانه سمت سرور؛ آن را در سورس کد یا لاگ‌ها قرار ندهید.
+- تا زمان تعریف متغیر، انتشار سایت ادامه دارد اما PostHog غیرفعال می‌ماند. پس از تعریف متغیر، workflow انتشار را دوباره اجرا کنید.
+- برای اجرای محلی، مقدار `window.STEP_POSTHOG_PROJECT_TOKEN` را فقط در فایل محلی `posthog-config.js` تنظیم کنید؛ مقدار واقعی را commit نکنید.
+- Session Replay فعال نشده است؛ فعال‌سازی ضبط نشست‌ها نیازمند تصمیم جداگانه درباره رضایت و حریم خصوصی کاربران است.
+
 ## اتصال بک‌اند
 مراحل کامل در `README-BACKEND-FA.md` است. به‌طور خلاصه:
 1. `supabase/schema.sql` را در SQL Editor پروژه Supabase اجرا کنید.
